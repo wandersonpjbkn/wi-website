@@ -18,6 +18,18 @@ for (const path of PAGES) {
   })
 }
 
+test('o caso do Ecos conta problema, decisões e resultado', async ({ page }) => {
+  await page.goto('/projetos/ecos-literarios')
+
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'O problema',
+    'O que decidi',
+    'O que mudou',
+    'O que foi meu',
+    'Tem algo em construção?',
+  ])
+})
+
 test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.getByText('Vue 3 · Express · MongoDB').click({ force: true }) // o link cobre o texto de propósito

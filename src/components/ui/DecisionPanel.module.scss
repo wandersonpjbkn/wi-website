@@ -1,0 +1,110 @@
+@use '../../styles/breakpoints' as *;
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  overflow: clip;
+  border-radius: var(--radius-card);
+
+  @include narrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.text {
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+
+  h3 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  p {
+    margin-top: 1.125rem;
+  }
+
+  @include narrow {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+.phone,
+.screen {
+  height: 28.75rem;
+  overflow: clip;
+  padding-top: 2.75rem;
+
+  img {
+    max-width: none;
+    box-shadow: var(--shadow-screen);
+  }
+
+  @include narrow {
+    height: 20rem;
+    padding-top: 0.25rem;
+  }
+}
+
+.phone {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  img {
+    width: min(20rem, 80%);
+    border-radius: 1.25rem;
+  }
+}
+
+.screen {
+  height: auto;
+  padding-inline: 1.5rem;
+
+  img {
+    width: min(100%, 32rem);
+    margin-inline: auto;
+    border-radius: var(--radius-image) var(--radius-image) 0 0;
+  }
+}
+
+.words {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+
+  > div {
+    padding: 1rem 1.5rem 1.125rem;
+    border-radius: 1.125rem;
+  }
+
+  dt {
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+
+  @include narrow {
+    padding: 0 1.5rem 1.75rem;
+  }
+}
+
+.discarded {
+  background: var(--paper);
+  color: var(--ink-soft);
+
+  dd {
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+}
+
+.chosen {
+  background: var(--ink);
+  color: var(--paper);
+}

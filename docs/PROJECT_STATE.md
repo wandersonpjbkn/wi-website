@@ -25,8 +25,8 @@
 | --- | --- | --- |
 | 1 | Definição: posicionamento, casos e textos | Em revisão |
 | 2 | Visual: três direções navegáveis (Leitura, Vitrine e Estados) | Feita |
-| 3 | Base em React e guia de Vue para React | Em revisão |
-| 4 | Páginas de caso, acessibilidade, SEO e publicação | A fazer |
+| 3 | Base em React e guia de Vue para React | Feita |
+| 4 | Páginas de caso, acessibilidade, SEO e publicação | Em andamento |
 
 As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
@@ -34,8 +34,8 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
-- **Páginas de caso:** hoje mostram só a abertura; problema, decisões e resultado
-  entram na fatia 4.
+- **Páginas de caso:** o Ecos está escrito e serve de molde. Purple e Storylic
+  ainda mostram só a abertura.
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
 - **Hospedagem:** precisa servir `__spa-fallback.html` em endereço desconhecido,

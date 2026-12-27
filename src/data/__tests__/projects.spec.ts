@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
+import { caseStudies } from '@/data/caseStudies'
 import { findProject, nextProject, projects } from '@/data/projects'
 
 describe('projects', () => {
@@ -9,8 +10,16 @@ describe('projects', () => {
     expect(new Set(projects.map(({ slug }) => slug)).size).toBe(projects.length)
   })
 
-  it('toda imagem de capa existe em public/', () => {
-    const images = projects.flatMap(({ cover }) => cover.images)
+  it('todo caso escrito pertence a um projeto', () => {
+    expect(Object.keys(caseStudies).filter(slug => !findProject(slug))).toEqual([])
+  })
+
+  it('toda imagem existe em public/', () => {
+    const decisions = Object.values(caseStudies).flatMap(study => study?.decisions ?? [])
+    const images = [
+      ...projects.flatMap(({ cover }) => cover.images),
+      ...decisions.flatMap(({ visual }) => (visual.kind === 'words' ? [] : visual.image)),
+    ]
 
     expect(images.filter(({ src }) => !existsSync(`public${src}`))).toEqual([])
   })

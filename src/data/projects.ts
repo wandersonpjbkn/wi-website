@@ -1,18 +1,6 @@
-import type { Project, ProjectImage } from '../types/project'
+import type { Project } from '../types/project'
 
-const screen = (file: string, alt: string): ProjectImage => ({
-  src: `/images/projects/${file}.webp`,
-  alt,
-  width: 1600,
-  height: 1000,
-})
-
-const phone = (file: string, alt: string): ProjectImage => ({
-  src: `/images/projects/${file}.webp`,
-  alt,
-  width: 640,
-  height: 1280,
-})
+import { phone, screen } from './projectImages'
 
 // The order is the order on the page: see docs/CASES.md.
 export const projects: Project[] = [

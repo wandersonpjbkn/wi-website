@@ -1,7 +1,8 @@
 # Textos
 
 Rascunho da Home, do Sobre e das partes comuns. Os textos das páginas de caso
-saem de [`CASES`](CASES.md) na fatia 4.
+ficam em [`src/data/caseStudies.ts`](../src/data/caseStudies.ts), com os fatos e as
+origens em [`CASES`](CASES.md).
 
 ## Voz
 

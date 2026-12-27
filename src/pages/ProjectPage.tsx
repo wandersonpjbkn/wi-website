@@ -1,5 +1,7 @@
 import { Link } from 'react-router'
 
+import { CaseStudySections } from '@/components/sections/CaseStudySections'
+import { caseStudies } from '@/data/caseStudies'
 import { findProject, nextProject } from '@/data/projects'
 import { pageMeta } from '@/utils/pageMeta'
 
@@ -24,6 +26,7 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
 
   const { slug, name, summary, stack, tone, cover } = project
   const next = nextProject(slug)
+  const study = caseStudies[slug]
 
   return (
     <div className={`container ${styles.page}`}>
@@ -33,7 +36,24 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
       >
         <h1>{name}</h1>
         <p className={styles.summary}>{summary}</p>
-        <p className={styles.stack}>{stack.join(' · ')}</p>
+        <dl className={styles.facts}>
+          {study && (
+            <>
+              <div>
+                <dt>Papel</dt>
+                <dd>{study.role}</dd>
+              </div>
+              <div>
+                <dt>Período</dt>
+                <dd>{study.period}</dd>
+              </div>
+            </>
+          )}
+          <div>
+            <dt>Stack</dt>
+            <dd>{stack.join(' · ')}</dd>
+          </div>
+        </dl>
         <div className={styles[cover.kind]}>
           {cover.images.map(image => (
             <img
@@ -45,6 +65,8 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
         </div>
       </section>
       {cover.note && <p className={styles.note}>{cover.note}</p>}
+
+      {study && <CaseStudySections study={study} />}
 
       <Link
         className={styles.next}

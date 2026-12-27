@@ -1,12 +1,10 @@
-@use '../styles/breakpoints' as *;
-
 .page {
   padding-top: 0.5rem;
 }
 
 .opening {
   padding: clamp(1.75rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem) 0;
-  overflow: hidden;
+  overflow: clip;
   border-radius: var(--radius-card);
 }
 
@@ -17,9 +15,21 @@
   line-height: 1.4;
 }
 
-.stack {
-  margin: 0.625rem 0 2.75rem;
-  color: var(--ink-soft);
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 1.75rem 0 2.75rem;
+
+  dt {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
 }
 
 .screen img {

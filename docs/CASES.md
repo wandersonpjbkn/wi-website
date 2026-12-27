@@ -28,7 +28,7 @@ papel relevante, o texto diz isso em uma frase, sem citar ferramenta.
 ## 1 · Ecos Literários
 
 Catálogo de livros de um clube de leitura, nascido de uma conversa de WhatsApp.
-Vue 3, TypeScript, Express e MongoDB.
+Vue 3, TypeScript, Express e MongoDB. Em desenvolvimento desde março de 2026.
 
 **Problema.** O acervo é irregular e quem usa não precisa ser nativo digital. O
 app tinha cinco superfícies de navegação, duas interfaces de filtro e dois
@@ -47,7 +47,8 @@ destinos diferentes para o mesmo livro.
    texto próprio, em vez de um espaço em branco.
 
 **Resultado.** Três destinos e três superfícies de navegação; uma tela de
-catálogo, com os filtros no endereço, no lugar de duas.
+catálogo, com os filtros no endereço, no lugar de duas. Os endereços antigos, já
+enviados no grupo, levam ao filtro equivalente.
 
 **Origem dos fatos** (repositório `ecos-literarios`)
 
@@ -57,16 +58,19 @@ catálogo, com os filtros no endereço, no lugar de duas.
 | "Mencionado por" e a fala do membro | `design/COPY.md` |
 | "Destaque do clube", decisão do autor em 2026-10-01 | `design/PLANO.md` |
 | Livros sem capa e sem páginas | `design/README.md` |
+| Endereços antigos que redirecionam | `src/router/modules/catalog.ts` |
+| Início do projeto | primeiro commit, 2026-03-09 |
 
 **Autoria.** A pasta `design/` declara ter sido escrita por agentes de IA e
 marca à parte as decisões do autor. As três decisões deste caso são dele: a 2
-está marcada na pasta, e a 1 e a 3 foram confirmadas por ele. O caso conta que a
-especificação foi escrita com IA.
+está marcada na pasta, e a 1 e a 3 foram confirmadas por ele. A pasta também
+registra estudos de tela e etapas de código feitos com IA, e o caso diz isso.
 
 **Falta**
 
 - Algum efeito observado depois do redesenho, mesmo que um relato.
-- Capturas com nomes fictícios: o catálogo mostra nomes de membros do clube.
+- O que o autor faria diferente.
+- Link para o site: o catálogo no ar mostra nomes de membros do clube.
 
 ---
 
