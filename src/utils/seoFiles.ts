@@ -1,4 +1,3 @@
-/** Address of a prerendered file: "projetos/purple/index.html" becomes "/projetos/purple". */
 const toPath = (file: string) => file.replace(/\/?index\.html$/, '').replace(/^(?=.)/, '/')
 
 export const sitemap = (files: string[], siteUrl: string) => {

@@ -1,5 +1,3 @@
-// Draws the images shown when a link is shared (1200x630) and the touch icon.
-// Run it after changing a project name or cover: `npm run images`.
 import { readFileSync } from 'node:fs'
 
 import { chromium } from '@playwright/test'
@@ -58,7 +56,6 @@ const tiles = projects.map(
 )
 await draw('home', page('var(--paper)', `${text('Wanderson<br>P Jesus')}<div class="tiles">${tiles.join('')}</div>`))
 
-// iOS rounds the corners itself, so the touch icon is a full square.
 const icon = readFileSync('public/favicon.svg', 'utf8').replace(/ rx="[^"]*"/, '')
 await tab.setViewportSize({ width: 180, height: 180 })
 await tab.setContent(`<style>body { margin: 0 } svg { display: block; width: 180px; height: 180px }</style>${icon}`)

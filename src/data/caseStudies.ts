@@ -2,7 +2,6 @@ import type { CaseStudy } from '../types/caseStudy'
 
 import { blogMessage, bookFacts, phone, phoneMessage } from './projectImages'
 
-// Every fact here has its source listed in docs/CASES.md.
 export const caseStudies: Partial<Record<string, CaseStudy>> = {
   'ecos-literarios': {
     role: 'Design e desenvolvimento',

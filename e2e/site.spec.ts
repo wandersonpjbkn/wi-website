@@ -59,7 +59,7 @@ test('o link do Ecos pede aos buscadores para não seguir', async ({ page }) => 
 
 test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
-  await page.getByText('Vue 3 · Express · MongoDB').click({ force: true }) // o link cobre o texto de propósito
+  await page.getByText('Vue 3 · Express · MongoDB').click({ force: true })
 
   await expect(page).toHaveURL('/projetos/ecos-literarios')
   await expect(page).toHaveTitle('Ecos Literários · wi studio')

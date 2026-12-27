@@ -15,7 +15,6 @@ export const meta = () =>
     image: 'home',
   })
 
-// Two cards share the first row and the third takes the next one.
 const sizes = ['wide', 'narrow', 'full'] as const
 
 const HomePage = () => (

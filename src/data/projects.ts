@@ -2,7 +2,6 @@ import type { Project } from '../types/project'
 
 import { phone, screen } from './projectImages'
 
-// The order is the order on the page: see docs/CASES.md.
 export const projects: Project[] = [
   {
     slug: 'ecos-literarios',

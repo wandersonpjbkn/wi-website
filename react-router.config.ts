@@ -21,7 +21,6 @@ export default {
 
     await writeFile(join(client, 'sitemap.xml'), sitemap(pages, siteUrl))
     await writeFile(join(client, 'robots.txt'), robots(siteUrl))
-    // Render answers an unknown address with this file and status 404.
     await copyFile(join(client, '__spa-fallback.html'), join(client, '404.html'))
   },
 } satisfies Config

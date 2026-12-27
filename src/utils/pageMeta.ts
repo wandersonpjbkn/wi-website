@@ -8,7 +8,6 @@ interface PageMetaOptions {
   title: string
   description: string
   path: string
-  /** File name in public/images/share, made by `npm run images`. */
   image: string
 }
 

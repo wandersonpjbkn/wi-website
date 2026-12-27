@@ -11,7 +11,6 @@ interface ButtonStyle {
 const classes = ({ variant = 'primary', size = 'regular' }: ButtonStyle) =>
   [styles.button, styles[variant], size === 'small' && styles.small].filter(Boolean).join(' ')
 
-/** Does something on this page. */
 export const Button = ({ variant, size, ...props }: ButtonStyle & Omit<ComponentProps<'button'>, 'className'>) => (
   <button
     type="button"
@@ -20,7 +19,6 @@ export const Button = ({ variant, size, ...props }: ButtonStyle & Omit<Component
   />
 )
 
-/** Goes somewhere, inside or outside the site. */
 export const ButtonLink = ({
   variant,
   size,

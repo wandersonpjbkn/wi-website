@@ -22,6 +22,9 @@ criar o serviço pelo painel.
 - **Uma regra por página.** O site da Purple registrou que o Render não abre
   `/pasta/index.html` sozinho. Caso novo pede regra nova, e um teste cobra isso.
 - **Sitemap e `robots.txt` nascem no build**, a partir das páginas que ele gerou.
+- **O `404.html` também nasce no build**, como cópia da página genérica do React
+  Router. Cada endereço válido tem HTML próprio, então ela só aparece no que não existe.
+- **Cache longo só em `/assets`**, porque o nome desses arquivos muda com o conteúdo.
 
 ## Conferir depois de publicar
 

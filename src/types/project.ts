@@ -7,7 +7,6 @@ export interface ProjectImage {
   height: number
 }
 
-/** One wide screen, or a row of phone screens. */
 export interface ProjectCover {
   kind: 'screen' | 'phones'
   images: ProjectImage[]
@@ -18,7 +17,6 @@ export interface ProjectLink {
   url: string
   label: string
   note?: string
-  /** For sites that must stay out of search engines. */
   nofollow?: boolean
 }
 

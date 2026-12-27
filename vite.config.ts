@@ -3,7 +3,6 @@ import { fileURLToPath, URL } from 'node:url'
 import { reactRouter } from '@react-router/dev/vite'
 import { defineConfig, type Plugin } from 'vite'
 
-/** Publishing without a way to get in touch would go unnoticed, so the build stops instead. */
 const requireContact = (): Plugin => {
   let email: string | undefined
 

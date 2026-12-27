@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router'
 
-/** Moves focus to the new page, as a full page load would. The first page keeps the browser's own focus. */
 export const useFocusOnNavigation = <T extends HTMLElement>() => {
   const target = useRef<T>(null)
   const { pathname } = useLocation()
