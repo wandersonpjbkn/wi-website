@@ -12,6 +12,7 @@ export const meta = () =>
     description:
       'Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue e React.',
     path: '/',
+    image: 'home',
   })
 
 // Two cards share the first row and the third takes the next one.

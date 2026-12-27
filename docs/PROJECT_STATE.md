@@ -16,6 +16,7 @@
 - **Contato por variável de ambiente:** o e-mail entra no build por
   `VITE_BASE_EMAIL`, como na Purple, e o repositório leva só um `.env.example`
   sem o valor. Isso o mantém fora do código, não do site: ele aparece na página.
+- **Hospedagem:** Render, como site estático. Ver [`DEPLOY`](DEPLOY.md).
 - **Idioma:** conteúdo e docs em português; código, identificadores e commits em
   inglês.
 
@@ -34,14 +35,10 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
-- **Páginas de caso:** os três estão escritos e esperam a revisão do autor.
+- **Textos:** o autor vai revisar todos de uma vez, incluindo "Não leio mentes"
+  (Home), que soa grosseiro para quem não sabe da formação em Psicologia. Onde cada
+  texto mora: [`COPY`](COPY.md).
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
-- **Antes de publicar, no Ecos:** o `robots.txt` bloqueia os buscadores, que assim
-  não leem o `noindex` da página. Com um link público, o endereço pode aparecer na
-  busca. A correção é liberar a leitura e manter o `noindex`.
-- **Hospedagem:** precisa servir `__spa-fallback.html` em endereço desconhecido,
-  de preferência com status 404.
 - **Licença:** o rodapé diz "código aberto", e o repositório ainda não tem licença.
-- **Favicon:** provisório.
 - **Fatos de cada caso:** ver "Falta" em [`CASES`](CASES.md).

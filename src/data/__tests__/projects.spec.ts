@@ -1,5 +1,7 @@
 import { existsSync } from 'node:fs'
 
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { caseStudies } from '@/data/caseStudies'
@@ -8,6 +10,11 @@ import { findProject, nextProject, projects } from '@/data/projects'
 describe('projects', () => {
   it('cada projeto tem um endereço próprio', () => {
     expect(new Set(projects.map(({ slug }) => slug)).size).toBe(projects.length)
+  })
+
+  it('todo projeto tem rota no Render', () => {
+    const routes = readFileSync('render.yaml', 'utf8')
+    expect(projects.filter(({ slug }) => !routes.includes(`source: /projetos/${slug}\n`))).toEqual([])
   })
 
   it('todo projeto tem o caso escrito', () => {

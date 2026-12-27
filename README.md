@@ -22,6 +22,7 @@ O e-mail de contato vem de `VITE_BASE_EMAIL`, no `.env`. Sem ele, o build para.
 | `npm run dev` | Abre o site em desenvolvimento |
 | `npm run build` | Gera as páginas em `build/client` |
 | `npm run preview` | Serve o que o build gerou |
+| `npm run images` | Refaz as imagens de compartilhamento e o ícone do iPhone |
 | `npm test` | Testes de unidade |
 | `npm run test:e2e` | Testes no navegador, em desktop e celular |
 | `npm run ts` · `npm run lint` · `npm run format` | Tipos, lint e formatação |

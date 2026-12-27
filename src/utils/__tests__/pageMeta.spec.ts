@@ -3,11 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { pageMeta } from '@/utils/pageMeta'
 
 const canonical = (path: string) =>
-  pageMeta({ title: 'Sobre', description: 'Descrição', path }).find(tag => 'rel' in tag && tag.rel === 'canonical')
+  pageMeta({ title: 'Sobre', description: 'Descrição', path, image: 'home' }).find(
+    tag => 'rel' in tag && tag.rel === 'canonical'
+  )
 
 describe('pageMeta', () => {
   it('assina o título com o nome do site', () => {
-    expect(pageMeta({ title: 'Sobre', description: 'Descrição', path: '/sobre' })).toContainEqual({
+    expect(pageMeta({ title: 'Sobre', description: 'Descrição', path: '/sobre', image: 'home' })).toContainEqual({
       title: 'Sobre · wi studio',
     })
   })

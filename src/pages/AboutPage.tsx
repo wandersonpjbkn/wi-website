@@ -8,6 +8,7 @@ export const meta = () =>
     title: 'Sobre',
     description: 'Quem é Wanderson P Jesus, como trabalha e por onde passou desde 2015.',
     path: '/sobre',
+    image: 'home',
   })
 
 const AboutPage = () => (

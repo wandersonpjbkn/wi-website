@@ -18,6 +18,18 @@ for (const path of PAGES) {
   })
 }
 
+test('toda página do sitemap existe e tem imagem de compartilhamento', async ({ page, request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text()
+  const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url!).pathname)
+  expect(paths.sort()).toEqual([...PAGES].sort())
+
+  for (const path of paths) {
+    await page.goto(path)
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+    expect((await request.get(new URL(image!).pathname)).headers()['content-type']).toBe('image/jpeg')
+  }
+})
+
 test('o caso do Ecos conta problema, decisões e resultado', async ({ page }) => {
   await page.goto('/projetos/ecos-literarios')
 
@@ -74,8 +86,9 @@ test('copia o e-mail e confirma', async ({ page, context }) => {
 
 for (const path of ['/nao-existe', '/projetos/nao-existe']) {
   test(`${path} diz que a página não existe`, async ({ page }) => {
-    await page.goto(path)
+    const response = await page.goto(path)
 
+    expect(response?.status()).toBe(404)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página não existe.')
     await expect(page).toHaveTitle('Página não encontrada · wi studio')
   })
@@ -89,5 +102,11 @@ test.describe('sem JavaScript', () => {
     await page.getByRole('link', { name: 'Ecos Literários' }).click()
 
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ecos Literários')
+  })
+
+  test('o endereço errado também se explica', async ({ page }) => {
+    await page.goto('/nao-existe')
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página não existe.')
   })
 })

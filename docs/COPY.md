@@ -4,6 +4,23 @@ Rascunho da Home, do Sobre e das partes comuns. Os textos das páginas de caso
 ficam em [`src/data/caseStudies.ts`](../src/data/caseStudies.ts), com os fatos e as
 origens em [`CASES`](CASES.md).
 
+## Onde cada texto mora
+
+O site lê o código, não este doc. Para mudar uma frase, edite o arquivo:
+
+| Texto | Arquivo |
+| --- | --- |
+| Home: título, apresentação e chamada para o Sobre | `src/pages/HomePage.tsx` |
+| Sobre: história | `src/pages/AboutPage.tsx` |
+| Sobre: "Como trabalho" e trajetória | `src/data/about.ts` |
+| Projetos: nome, resumo, botão e aviso | `src/data/projects.ts` |
+| Casos: problema, decisões, resultado e autoria | `src/data/caseStudies.ts` |
+| Contato | `src/components/sections/ContactSection.tsx` |
+| Menu e rodapé | `src/components/layout/` |
+| Página não encontrada | `src/pages/NotFoundPage.tsx` |
+
+Título e descrição que aparecem na busca ficam em `meta`, no topo de cada página.
+
 ## Voz
 
 - Primeira pessoa do singular, frases curtas, português direto.

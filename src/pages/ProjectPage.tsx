@@ -18,6 +18,7 @@ export const meta = ({ params }: Route.MetaArgs) => {
     title: project.name,
     description: project.summary,
     path: `/projetos/${project.slug}`,
+    image: project.slug,
   })
 }
 

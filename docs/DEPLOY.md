@@ -1,0 +1,32 @@
+# Publicação
+
+O site é estático e vai para o Render. O [`render.yaml`](../render.yaml) tem a
+configuração completa e serve de duas formas: como Blueprint ou como gabarito para
+criar o serviço pelo painel.
+
+## Criar pelo painel
+
+1. **New > Static Site**, com o repositório `wi-website`.
+2. **Build Command:** `npm ci && npm run build`. **Publish Directory:** `build/client`.
+3. **Variáveis:** `VITE_BASE_EMAIL` (sem ela o build para) e
+   `VITE_SITE_URL=https://wistudio.com.br`.
+4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.
+5. **Custom Domains:** `wistudio.com.br`, e criar no DNS os registros que o Render pedir.
+
+## Decisões
+
+- **Sem regra `/*`.** Com ela, endereço errado responderia 200 com a página errada.
+  Sem ela, o Render usa o `404.html`, com status 404. Fonte: equipe do Render em
+  https://community.render.com/t/custom-404-page/26172 e no tópico 746. Conferir
+  depois de publicar.
+- **Uma regra por página.** O site da Purple registrou que o Render não abre
+  `/pasta/index.html` sozinho. Caso novo pede regra nova, e um teste cobra isso.
+- **Sitemap e `robots.txt` nascem no build**, a partir das páginas que ele gerou.
+
+## Conferir depois de publicar
+
+- `/sobre` e cada caso abrem direto pelo endereço, com e sem barra no fim.
+- `/nao-existe` responde com status 404 e mostra "Esta página não existe".
+- O link enviado no WhatsApp mostra a imagem.
+- "Copiar e-mail" copia o endereço certo.
+- Depois do domínio ativo: enviar `/sitemap.xml` no Google Search Console.
