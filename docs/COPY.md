@@ -18,7 +18,8 @@ saem de [`CASES`](CASES.md) na fatia 4.
 
 Depois do clique, o botão mostra **E-mail copiado** por alguns segundos, e a
 mudança é anunciada a leitores de tela. O endereço também aparece escrito na
-seção de contato, para quem não puder usar a área de transferência.
+seção de contato, para quem não puder usar a área de transferência. Ele vem de
+variável de ambiente e não é escrito no repositório.
 
 **Rodapé**
 
@@ -68,7 +69,8 @@ seção de contato, para quem não puder usar a área de transferência.
 > Front-end · WordPress e WooCommerce
 >
 > **Storylic**
-> Um jogo em tempo real que continua quando o Wi-Fi cai.
+> A primeira partida parou quando a conexão caiu. Depois dela, o jogo
+> aprendeu a esperar quem cai.
 > Produto e front-end · Vue 3 e Socket.io
 >
 > **wi studio**

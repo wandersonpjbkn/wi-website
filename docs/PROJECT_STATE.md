@@ -7,6 +7,9 @@
 - **Páginas:** Home, caso (`/projetos/:slug`) e Sobre.
 - **React** é requisito do projeto. O site da Purple, em Vue, é referência de
   estrutura; nada de código, conteúdo ou identidade é herdado dele.
+- **Contato por variável de ambiente:** o e-mail entra no build por
+  `VITE_BASE_EMAIL`, como na Purple, e o repositório leva só um `.env.example`
+  sem o valor. Isso o mantém fora do código, não do site: ele aparece na página.
 - **Idioma:** conteúdo e docs em português; código, identificadores e commits em
   inglês.
 
@@ -31,7 +34,6 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 ## Pendências
 
-- **E-mail de contato** que o site vai mostrar.
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
 - **Referências visuais:** capturas de poulo.site e serhiirohachov.com, para a

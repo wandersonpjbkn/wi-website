@@ -88,18 +88,16 @@ o time operá-la sem depender de desenvolvimento.
 3. **Escrever um framework SCSS próprio** para o projeto. Dele saiu depois uma
    versão agnóstica do tema, com código aberto.
 
-**Resultado.** É a versão em produção até hoje.
+**Resultado.** O site segue no ar em gears.com.br.
 
-**Origem dos fatos:** currículo do autor. A versão agnóstica está no repositório
+**Origem dos fatos:** currículo e relato do autor. A versão agnóstica está no repositório
 `wordpress-theme-builder`.
 
-**Autoria.** O layout é de um designer, que precisa de crédito. O código do
-redesenho é do autor.
+**Autoria.** O layout é do designer do time interno da Thutor/Gears à época, e o
+caso dá esse crédito. O código do redesenho é do autor.
 
 **Falta**
 
-- Nome do designer, ou "layout de um designer da equipe".
-- Confirmar que a loja no ar ainda é esta versão.
 - Medições do Lighthouse da época. Sem elas, o texto não cita desempenho.
 
 ---
@@ -109,7 +107,9 @@ redesenho é do autor.
 Jogo de contar histórias com cartas, em tempo real, jogado com o grupo no mesmo
 lugar e cada pessoa no próprio celular. Vue 3, TypeScript, Pinia e Socket.io.
 
-**Problema.** O Wi-Fi do lugar oscila e as pessoas minimizam o app. Quando o
+**Problema.** Na primeira partida com o grupo, a conexão caiu e o jogo não
+continuou: foi preciso parar e passar para outro jogo, que já estava preparado
+como reserva. O Wi-Fi do lugar oscila, as pessoas minimizam o app e, quando o
 jogador da vez caía, a sala inteira congelava.
 
 **Decisões**
@@ -126,14 +126,19 @@ quando a pessoa volta ao app. A interface passou por uma revisão de
 acessibilidade guiada pela WCAG 2.2 AA.
 
 **Origem dos fatos** (repositório `storylic`): `src/docs/UX_REVIEW.md`,
-`src/docs/ARCHITECTURE.md`, `src/docs/PROJECT_STATE.md`.
+`src/docs/ARCHITECTURE.md`, `src/docs/PROJECT_STATE.md`. A primeira partida é
+relato do autor. No servidor (`storylic-api`), a vaga reservada e o avanço do
+turno estão em `src/handlers/rejoinGame.ts` e `src/utils/turns.ts`.
 
 **Autoria.** O histórico do repositório registra commits feitos com IA na
 reconexão, nos testes e na acessibilidade.
 
 **Falta**
 
-- Relato de uma partida real antes e depois da reconexão.
+- Confirmar qual branch está publicada: as proteções contra queda estão em
+  `develop` e não em `master`, no app e no servidor.
+- Uma partida real com a versão atual. Até lá, o texto diz o que foi construído
+  para a queda, e não que o problema acabou.
 - Teste com leitor de tela em aparelho. Os docs dizem que ainda não foi feito,
   então o site não afirma conformidade com a WCAG.
 
