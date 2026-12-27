@@ -60,12 +60,12 @@ catálogo, com os filtros no endereço, no lugar de duas.
 | Livros sem capa e sem páginas | `design/README.md` |
 
 **Autoria.** A pasta `design/` declara ter sido escrita por agentes de IA e
-marca à parte as decisões do autor. A decisão 2 está marcada como dele; a 1 e a
-3 não têm essa marca.
+marca à parte as decisões do autor. As três decisões deste caso são dele: a 2
+está marcada na pasta, e a 1 e a 3 foram confirmadas por ele. O caso conta que a
+especificação foi escrita com IA.
 
 **Falta**
 
-- Quem tomou as decisões 1 e 3.
 - Algum efeito observado depois do redesenho, mesmo que um relato.
 - Capturas com nomes fictícios: o catálogo mostra nomes de membros do clube.
 
