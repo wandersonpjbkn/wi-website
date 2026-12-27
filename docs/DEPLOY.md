@@ -7,7 +7,7 @@ criar o serviço pelo painel.
 ## Criar pelo painel
 
 1. **New > Static Site**, com o repositório `wi-website`.
-2. **Build Command:** `npm ci && npm run build`. **Publish Directory:** `build/client`.
+2. **Build Command:** `yarn install --frozen-lockfile && yarn build`. **Publish Directory:** `build/client`.
 3. **Variáveis:** `VITE_BASE_EMAIL` (sem ela o build para) e
    `VITE_SITE_URL=https://wistudio.com.br`.
 4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.

@@ -2,7 +2,7 @@ services:
   - type: web
     name: wi-website
     runtime: static
-    buildCommand: npm ci && npm run build
+    buildCommand: yarn install --frozen-lockfile && yarn build
     staticPublishPath: ./build/client
     envVars:
       - key: VITE_BASE_EMAIL

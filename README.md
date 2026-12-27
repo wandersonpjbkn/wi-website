@@ -5,12 +5,12 @@ React, React Router, TypeScript, Vite e SCSS Modules. Ainda não publicado.
 
 ## Rodar
 
-Requer Node 22.22.2 ou mais novo.
+Requer Node 22.22.2 ou mais novo e Yarn 1.
 
 ```bash
-npm install
+yarn
 cp .env.example .env
-npm run dev
+yarn dev
 ```
 
 O e-mail de contato vem de `VITE_BASE_EMAIL`, no `.env`. Sem ele, o build para.
@@ -19,15 +19,15 @@ O e-mail de contato vem de `VITE_BASE_EMAIL`, no `.env`. Sem ele, o build para.
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run dev` | Abre o site em desenvolvimento |
-| `npm run build` | Gera as páginas em `build/client` |
-| `npm run preview` | Serve o que o build gerou |
-| `npm run images` | Refaz as imagens de compartilhamento e o ícone do iPhone. Rode ao mudar nome ou capa de projeto |
-| `npm test` | Testes de unidade |
-| `npm run test:e2e` | Testes no navegador, em desktop e celular |
-| `npm run ts` · `npm run lint` · `npm run format` | Tipos, lint e formatação |
+| `yarn dev` | Abre o site em desenvolvimento |
+| `yarn build` | Gera as páginas em `build/client` |
+| `yarn preview` | Serve o que o build gerou |
+| `yarn images` | Refaz as imagens de compartilhamento e o ícone do iPhone. Rode ao mudar nome ou capa de projeto |
+| `yarn test` | Testes de unidade |
+| `yarn test:e2e` | Testes no navegador, em desktop e celular |
+| `yarn ts` · `yarn lint` · `yarn format` | Tipos, lint e formatação |
 
-Na primeira vez, os testes no navegador pedem `npx playwright install chromium`.
+Na primeira vez, os testes no navegador pedem `yarn playwright install chromium`.
 
 ## Docs
 

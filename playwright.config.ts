@@ -11,7 +11,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: `npm run build && npm run preview`,
+    command: 'yarn build && yarn preview',
     url: `http://localhost:${PORT}`,
     env: { VITE_BASE_EMAIL: 'contato@example.com', PORT: `${PORT}` },
     timeout: 120_000,
