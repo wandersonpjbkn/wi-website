@@ -21,7 +21,7 @@ O site precisa responder, nesta ordem:
 
 | Sustentação | Prova no site |
 | --- | --- |
-| Desenvolve e mantém produto em uso | Casos Gears e Ecos Literários |
+| Desenvolve e mantém produto em uso | Casos Ecos Literários e Purple Comunicação |
 | Entende de gente, não só de tela | Psicologia, MBA em UX Research e o vocabulário do Ecos |
 | Cuida do que acontece fora do caminho feliz | Queda de rede e retomada no Storylic |
 | Cuida do que vem depois do lançamento | Publicação e monitoramento na Purple |

@@ -21,9 +21,10 @@ saem de [`CASES`](CASES.md) na fatia 4.
 **Menu:** wi studio · Projetos · Sobre · **Copiar e-mail**
 
 Depois do clique, o botão mostra **E-mail copiado** por alguns segundos, e a
-mudança é anunciada a leitores de tela. O endereço também aparece escrito na
-seção de contato, para quem não puder usar a área de transferência. Ele vem de
-variável de ambiente e não é escrito no repositório.
+mudança é anunciada a leitores de tela. Se o navegador não deixar copiar, o
+botão mostra **Não copiou**, e o leitor de tela ouve onde o endereço está
+escrito. A seção de contato fecha todas as páginas e sempre mostra o endereço,
+que vem de variável de ambiente e não é escrito no repositório.
 
 **Rodapé**
 
@@ -53,7 +54,7 @@ variável de ambiente e não é escrito no repositório.
 
 ### Projetos
 
-> ## Projetos
+> ## Projetos *(título só para leitor de tela)*
 >
 > **Ecos Literários**
 > O catálogo de um clube de leitura, redesenhado depois de um "mas eu não
@@ -64,11 +65,6 @@ variável de ambiente e não é escrito no repositório.
 > O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem
 > esperar por um deploy, nem por mim.
 > Vue 3 · Cloudflare Workers
->
-> **Gears**
-> Uma loja virtual que o próprio time arruma, da vitrine ao checkout. Continua
-> no ar.
-> WordPress · WooCommerce
 >
 > **Storylic**
 > Um jogo de contar histórias. Na primeira partida a conexão caiu, e a história
@@ -144,5 +140,5 @@ Aqui a profissão e a stack aparecem por extenso, porque é o que alguém digita
 
 | Página | Título | Descrição |
 | --- | --- | --- |
-| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue, React e WordPress. |
+| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue e React. |
 | Sobre | Sobre · wi studio | Quem é Wanderson P Jesus, como trabalha e por onde passou desde 2015. |

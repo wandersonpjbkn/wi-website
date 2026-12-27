@@ -1,13 +1,12 @@
 # Casos
 
-Quatro casos, nesta ordem. A ordem segue a força da prova, não a data.
+Três casos, nesta ordem. A ordem segue a força da prova, não a data.
 
 | # | Caso | Rota | Pergunta que responde |
 | --- | --- | --- | --- |
 | 1 | Ecos Literários | `/projetos/ecos-literarios` | Como você decide com gente real usando? |
 | 2 | Purple Comunicação | `/projetos/purple` | Você cuida do que vem depois do lançamento? |
-| 3 | Gears | `/projetos/gears` | O que você entrega para um negócio dura? |
-| 4 | Storylic | `/projetos/storylic` | E quando as coisas dão errado? |
+| 3 | Storylic | `/projetos/storylic` | E quando as coisas dão errado? |
 
 Este site não é um caso. Quem quiser avaliar o React chega ao código pelo rodapé.
 
@@ -112,38 +111,7 @@ para cliente. O histórico do repositório registra commits feitos com IA.
 
 ---
 
-## 3 · Gears
-
-Redesenho de um e-commerce de equipamentos funcionais. WordPress, WooCommerce,
-ACF e SCSS. Realizado no Grupo Thutor, entre 2019 e 2021.
-
-**Problema.** Transformar o layout de um designer em uma loja completa e deixar
-o time operá-la sem depender de desenvolvimento.
-
-**Decisões**
-
-1. **Projetar os estados que o layout não previa:** hover, produto sem estoque,
-   celular e desktop.
-2. **Dar autonomia ao time:** painéis em ACF para carrossel, grades da home,
-   destaques e páginas de categoria, produto, conta e checkout.
-3. **Escrever um framework SCSS próprio** para o projeto. Dele saiu depois uma
-   versão agnóstica do tema, com código aberto.
-
-**Resultado.** A versão do autor segue no ar em gears.com.br.
-
-**Origem dos fatos:** currículo e relato do autor. A versão agnóstica está no repositório
-`wordpress-theme-builder`.
-
-**Autoria.** O layout é do designer do time interno da Thutor/Gears à época, e o
-caso dá esse crédito. O código do redesenho é do autor.
-
-**Falta**
-
-- Medições do Lighthouse da época. Sem elas, o texto não cita desempenho.
-
----
-
-## 4 · Storylic
+## 3 · Storylic
 
 Jogo de contar histórias com cartas, em tempo real, jogado com o grupo no mesmo
 lugar e cada pessoa no próprio celular. Vue 3, TypeScript, Pinia e Socket.io.
