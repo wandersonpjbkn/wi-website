@@ -24,23 +24,24 @@ O site precisa responder, nesta ordem:
 | Desenvolve e mantém produto em uso | Casos Gears e Ecos Literários |
 | Entende de gente, não só de tela | Psicologia, MBA em UX Research e o vocabulário do Ecos |
 | Cuida do que acontece fora do caminho feliz | Queda de rede e retomada no Storylic |
-| Aprende uma stack nova com método | O próprio site, de Vue para React |
+| Cuida do que vem depois do lançamento | Publicação e monitoramento na Purple |
+| Trabalha em React | O próprio site, com código aberto |
 
 ## React
 
-O site é o primeiro projeto oficial em React, e o texto diz isso. A senioridade
-afirmada é em front-end e em Vue. O React aparece como transição em curso, com
-o código aberto para quem quiser avaliar.
+O site é feito em React e o texto não comenta isso como marco. Um link no rodapé
+leva ao código, para quem quiser avaliar. Nenhum texto afirma senioridade em
+React.
 
 ## Nome
 
 - **Marca:** wi studio, sempre em minúsculas.
 - **Nome fantasia:** web idea studio, só no rodapé.
-- **Pessoa:** Wanderson PJ. O site fala em primeira pessoa do singular; não há
+- **Pessoa:** Wanderson P Jesus, nunca "PJ", que se confunde com pessoa jurídica.
+  O site fala em primeira pessoa do singular; não há
   "nós", porque não há equipe.
 
-"wi" se lê "ui" em português, e o W, em inglês, é um *double U*. A explicação
-fica no Sobre: na abertura, ela disputaria atenção com o que importa.
+O site não explica o nome.
 
 ## O que fica de fora
 

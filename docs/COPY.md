@@ -6,9 +6,13 @@ saem de [`CASES`](CASES.md) na fatia 4.
 ## Voz
 
 - Primeira pessoa do singular, frases curtas, português direto.
+- **Humor leve, vindo de situação real do ofício.** No máximo um por bloco, nunca
+  à custa de cliente ou usuário, e nunca em botão, erro ou contato.
+- **Termo de área só entra quando a frase perde sentido sem ele.** "Produto",
+  "front-end" e "UX" não são enfeite nem palavra-chave.
 - Fato antes de adjetivo. Sem "apaixonado por", "soluções" ou "inovador".
 - O rótulo do botão diz o que acontece.
-- Termo em inglês só quando o mercado brasileiro o usa: front-end, UX.
+- Ferramenta não é assunto. A stack aparece na ficha de cada projeto.
 
 ---
 
@@ -25,7 +29,7 @@ variável de ambiente e não é escrito no repositório.
 
 > wi studio · web idea studio
 > CNPJ 44.669.574/0001-22 · Santa Bárbara d'Oeste, SP
-> LinkedIn · GitHub · Código deste site
+> LinkedIn · GitHub · Feito em React, com código aberto
 
 **Página não encontrada**
 
@@ -41,61 +45,53 @@ variável de ambiente e não é escrito no repositório.
 
 > # Desenvolvo interfaces de produto, do diagnóstico ao código.
 >
-> Sou Wanderson PJ, desenvolvedor web desde 2015, com formação em Psicologia e
-> MBA em UX Research. Minha base é Vue e TypeScript. Este site é meu primeiro
-> projeto oficial em React.
+> Sou Wanderson P Jesus. Trabalho com web desde 2015 e tenho um carinho especial
+> pelas telas que ninguém põe no portfólio: o erro, a lista vazia, o Wi-Fi que
+> caiu.
 >
 > [Ver projetos] [Copiar e-mail]
-
-**Alternativas ao título**
-
-| Opção | A favor | Contra |
-| --- | --- | --- |
-| **Desenvolvo interfaces de produto, do diagnóstico ao código.** (recomendada) | Diz o que faço e o alcance do trabalho | "Diagnóstico" depende dos casos para ganhar sentido |
-| Front-end de produto, com um pé na pesquisa. | Mais pessoal, traz o termo da vaga | "Um pé" diminui a formação |
-| Código, pesquisa e texto na mesma interface. | Mostra a combinação rara | Não diz a profissão |
 
 ### Projetos
 
 > ## Projetos
 >
 > **Ecos Literários**
-> O catálogo de um clube de leitura, redesenhado depois que um membro disse
-> "mas eu não indiquei esse livro".
-> Produto, UX e front-end · Vue 3
+> O catálogo de um clube de leitura, redesenhado depois de um "mas eu não
+> indiquei esse livro".
+> Vue 3 · Express · MongoDB
+>
+> **Purple Comunicação**
+> O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem
+> esperar por um deploy, nem por mim.
+> Vue 3 · Cloudflare Workers
 >
 > **Gears**
-> O redesenho de um e-commerce, com painéis para o time cuidar da loja sozinho.
-> Front-end · WordPress e WooCommerce
+> Uma loja virtual que o próprio time arruma, da vitrine ao checkout. Continua
+> no ar.
+> WordPress · WooCommerce
 >
 > **Storylic**
-> A primeira partida parou quando a conexão caiu. Depois dela, o jogo
-> aprendeu a esperar quem cai.
-> Produto e front-end · Vue 3 e Socket.io
->
-> **wi studio**
-> Este site, e o que muda quando quem pensa em Vue escreve em React.
-> Design e front-end · React
+> Um jogo de contar histórias. Na primeira partida a conexão caiu, e a história
+> ficou sem final. Agora o jogo espera quem cai.
+> Vue 3 · Socket.io
 
 O card inteiro é um link. A capa mostra uma tela do produto, sem moldura de
 aparelho.
 
 ### Sobre, em resumo
 
-> ## Entre o código e quem usa
+> ## Não leio mentes
 >
-> Estudei Psicologia enquanto trabalhava com front-end. Isso mudou as perguntas
-> que faço antes de abrir o editor: quem vai usar, o que essa pessoa já sabe e o
-> que acontece quando algo falta.
+> Sou formado em Psicologia, e a pergunta sempre aparece. Como não leio, prefiro
+> perguntar antes de desenhar.
 >
 > [Mais sobre mim]
 
 ### Contato
 
-> ## Vamos conversar
+> ## Tem algo em construção?
 >
-> Se você procura alguém de front-end para um produto, me escreva contando o que
-> está construindo.
+> Me conte o que é e em que ponto está.
 >
 > [Copiar e-mail] · LinkedIn
 
@@ -103,29 +99,30 @@ aparelho.
 
 ## Sobre
 
-> # Sou Wanderson PJ, desenvolvedor front-end.
+> # Sou Wanderson P Jesus.
 >
-> Trabalho com web desde 2015 e com front-end de produto desde 2019. Passei por
-> fintech, plataforma de vídeo e e-commerce, mais de uma vez como único front-end
-> do time. Sem designer por perto, aprendi a decidir a interface além de
-> implementá-la.
+> Comecei em 2015, cuidando de sites, hospedagens e do que mais aparecesse. De lá
+> para cá passei por lojas virtuais, uma plataforma de vídeo e uma fintech.
 >
-> Nesse caminho, me formei em Psicologia e fiz um MBA em UX Research. As duas
-> coisas aparecem no meu trabalho em detalhes concretos: a palavra de um botão, o
-> texto de um campo vazio, o que a tela diz quando a rede cai.
+> Mais de uma vez fui o único front-end do time, sem designer por perto. Nessa
+> hora alguém precisa decidir o que a tela mostra quando não há nada para
+> mostrar. Fui essa pessoa tantas vezes que peguei gosto.
+>
+> No meio do caminho me formei em Psicologia e fiz um MBA em UX Research. As duas
+> me deixaram mais desconfiado de respostas rápidas, principalmente das minhas.
 >
 > ## Como trabalho
 >
-> **Entendo antes de propor.** Procuro a causa do problema antes de desenhar a
-> solução.
+> **Pergunto antes de desenhar.** O pedido costuma chegar com a solução pronta.
+> Vale conferir se o problema é aquele mesmo.
 >
-> **Escrevo a interface.** Texto é parte do produto, e não algo que se preenche
-> no fim.
+> **Escrevo o que a tela diz.** "Erro ao processar a solicitação" nunca ajudou
+> ninguém.
 >
-> **Uso IA com revisão.** O Claude Code escreve parte do código. Os cenários, as
-> decisões e a revisão são meus.
+> **Deixo o repetitivo para as ferramentas.** As inteligentes agilizam a entrega.
+> Decidir e revisar continua comigo.
 >
-> ## Trajetória
+> ## Por onde passei
 >
 > | Período | Onde | O quê |
 > | --- | --- | --- |
@@ -134,27 +131,18 @@ aparelho.
 > | 2019 – 2021 | Grupo Thutor | Front-end |
 > | 2015 – 2019 | Perfect Image | Webmaster |
 >
-> Também sou cofundador da **Purple Comunicação** e fiz o site dela.
->
-> ## Formação
->
-> - Psicologia, Anhanguera, 2026
-> - MBA em UX Research, Operações de Pesquisa e Liderança em Design, UNIFAST, 2024
-> - Técnico em Informática, ETEC Polivalente Americana, 2014
-> - Inglês C1, EF SET
->
 > [Baixar currículo em PDF]
->
-> ## Por que "wi"
->
-> Em português, "wi" soa como "UI", de *user interface*. Em inglês, o W é um
-> *double U*. E é também a inicial do meu nome.
+
+A formação não tem seção própria: está no texto, e os detalhes ficam no
+currículo.
 
 ---
 
 ## Título e descrição para busca
 
+Aqui a profissão e a stack aparecem por extenso, porque é o que alguém digita.
+
 | Página | Título | Descrição |
 | --- | --- | --- |
-| Home | Wanderson PJ, front-end de produto · wi studio | Portfólio de Wanderson PJ, desenvolvedor front-end com formação em Psicologia e UX Research. Projetos em Vue e React. |
-| Sobre | Sobre · wi studio | Trajetória, formação e jeito de trabalhar de Wanderson PJ, desenvolvedor front-end de produto. |
+| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue, React e WordPress. |
+| Sobre | Sobre · wi studio | Quem é Wanderson P Jesus, como trabalha e por onde passou desde 2015. |

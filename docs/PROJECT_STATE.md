@@ -4,6 +4,8 @@
 
 - **Nome e domínio:** wi studio, em wistudio.com.br.
 - **Público:** quem contrata front-end para produto.
+- **Casos:** Ecos Literários, Purple Comunicação, Gears e Storylic.
+- **Título da Home:** "Desenvolvo interfaces de produto, do diagnóstico ao código."
 - **Páginas:** Home, caso (`/projetos/:slug`) e Sobre.
 - **React** é requisito do projeto. O site da Purple, em Vue, é referência de
   estrutura; nada de código, conteúdo ou identidade é herdado dele.
@@ -18,8 +20,8 @@
 - **Stack:** React, React Router em modo framework com pré-renderização,
   TypeScript, Vite e SCSS Modules. Confirmar as versões no início da fatia 3.
 - **Sem gerenciador de estado global** até existir estado que justifique.
-- **Cor:** fundo branco, texto quase preto e uma cor sólida para ação. Tons
-  pastel só em fundos e capas, por causa do contraste de texto.
+- **Cor:** base em branco e preto. Uma cor de ação e tons pastel em capas são
+  hipóteses para testar na fatia 2.
 
 ## Fatias
 

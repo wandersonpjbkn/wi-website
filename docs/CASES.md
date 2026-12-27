@@ -5,12 +5,11 @@ Quatro casos, nesta ordem. A ordem segue a força da prova, não a data.
 | # | Caso | Rota | Pergunta que responde |
 | --- | --- | --- | --- |
 | 1 | Ecos Literários | `/projetos/ecos-literarios` | Como você decide com gente real usando? |
-| 2 | Gears | `/projetos/gears` | Você entrega para cliente e o trabalho dura? |
-| 3 | Storylic | `/projetos/storylic` | E quando as coisas dão errado? |
-| 4 | wi studio | `/projetos/wi-studio` | Você consegue trabalhar em React? |
+| 2 | Purple Comunicação | `/projetos/purple` | Você cuida do que vem depois do lançamento? |
+| 3 | Gears | `/projetos/gears` | O que você entrega para um negócio dura? |
+| 4 | Storylic | `/projetos/storylic` | E quando as coisas dão errado? |
 
-A Purple Comunicação fica como link no Sobre e como termo de comparação no
-caso 4.
+Este site não é um caso. Quem quiser avaliar o React chega ao código pelo rodapé.
 
 ## Estrutura da página
 
@@ -22,7 +21,8 @@ caso 4.
 5. **O que eu faria diferente.**
 6. **Próximo caso** e contato.
 
-Toda página diz **o que foi meu, o que foi de outra pessoa e onde houve IA**.
+Toda página diz **o que foi meu e o que foi de outra pessoa**. Quando a IA teve
+papel relevante, o texto diz isso em uma frase, sem citar ferramenta.
 
 ---
 
@@ -71,7 +71,48 @@ especificação foi escrita com IA.
 
 ---
 
-## 2 · Gears
+## 2 · Purple Comunicação
+
+Site institucional e blog de uma empresa de comunicação interna e marca
+empregadora. Vue 3, TypeScript, Vite, Cloudflare Workers e Render. No ar em
+purplecomunicacao.com.br.
+
+**Problema.** O site precisa ser encontrado em busca, dar uma boa prévia quando
+um post é compartilhado e receber conteúdo novo sem publicar o site de novo.
+
+**Decisões**
+
+1. **O post não depende do deploy.** Os textos ficam fora do site e são lidos na
+   hora. Post novo aparece sem reconstruir nada.
+2. **Quebrar com dignidade.** Um Worker prepara título e prévia de cada post para
+   buscadores e redes. Se ele falhar, a página normal responde no lugar.
+3. **Página de destino não convida a sair.** Contato e Serviços já são o fim do
+   caminho, então não mostram chamadas para outros lugares acima da dobra.
+
+**Resultado.** Cada post responde com título e prévia próprios sem executar
+JavaScript, conferido em produção em 2026-11-06.
+
+**Origem dos fatos** (repositório `purple-website`)
+
+| Fato | Onde |
+| --- | --- |
+| Posts em tempo real e falha que cai na origem | `src/docs/ARCHITECTURE.md`, `workers/blog/README.md` |
+| Regra das páginas de destino, decisão do dono em 2026-07-09 | `src/docs/CONVENTIONS.md` |
+| Conferência em produção | `src/docs/PROJECT_STATE.md` |
+
+**Autoria.** O autor é cofundador da empresa, e o caso diz isso: não é trabalho
+para cliente. O histórico do repositório registra commits feitos com IA.
+
+**Falta**
+
+- Quem tomou as decisões 1 e 2.
+- Pendências do próprio site que um visitante atento nota: logo provisório, um
+  número sem fonte no topo da Home e a Home servida sem posts a quem não executa
+  JavaScript. As três constam em `src/docs/PROJECT_STATE.md` da Purple.
+
+---
+
+## 3 · Gears
 
 Redesenho de um e-commerce de equipamentos funcionais. WordPress, WooCommerce,
 ACF e SCSS. Realizado no Grupo Thutor, entre 2019 e 2021.
@@ -88,7 +129,7 @@ o time operá-la sem depender de desenvolvimento.
 3. **Escrever um framework SCSS próprio** para o projeto. Dele saiu depois uma
    versão agnóstica do tema, com código aberto.
 
-**Resultado.** O site segue no ar em gears.com.br.
+**Resultado.** A versão do autor segue no ar em gears.com.br.
 
 **Origem dos fatos:** currículo e relato do autor. A versão agnóstica está no repositório
 `wordpress-theme-builder`.
@@ -102,7 +143,7 @@ caso dá esse crédito. O código do redesenho é do autor.
 
 ---
 
-## 3 · Storylic
+## 4 · Storylic
 
 Jogo de contar histórias com cartas, em tempo real, jogado com o grupo no mesmo
 lugar e cada pessoa no próprio celular. Vue 3, TypeScript, Pinia e Socket.io.
@@ -126,7 +167,8 @@ quando a pessoa volta ao app. A interface passou por uma revisão de
 acessibilidade guiada pela WCAG 2.2 AA.
 
 **Origem dos fatos** (repositório `storylic`): `src/docs/UX_REVIEW.md`,
-`src/docs/ARCHITECTURE.md`, `src/docs/PROJECT_STATE.md`. A primeira partida é
+`src/docs/ARCHITECTURE.md`, `src/docs/PROJECT_STATE.md`. A primeira partida
+e a publicação a partir de `develop`, que tem as proteções contra queda, são
 relato do autor. No servidor (`storylic-api`), a vaga reservada e o avanço do
 turno estão em `src/handlers/rejoinGame.ts` e `src/utils/turns.ts`.
 
@@ -135,28 +177,7 @@ reconexão, nos testes e na acessibilidade.
 
 **Falta**
 
-- Confirmar qual branch está publicada: as proteções contra queda estão em
-  `develop` e não em `master`, no app e no servidor.
 - Uma partida real com a versão atual. Até lá, o texto diz o que foi construído
   para a queda, e não que o problema acabou.
 - Teste com leitor de tela em aparelho. Os docs dizem que ainda não foi feito,
   então o site não afirma conformidade com a WCAG.
-
----
-
-## 4 · wi studio
-
-Este site. React, React Router, TypeScript e SCSS Modules.
-
-**Problema.** Mostrar a transição de Vue para React com algo que possa ser lido,
-e não só afirmado.
-
-**Decisões previstas**
-
-1. React Router com pré-renderização, no lugar de scripts próprios.
-2. O que deixou de existir na mudança de Vue para React, e não só o equivalente
-   de cada peça.
-3. Aberta: sai do que a implementação ensinar.
-
-**Falta:** tudo que depende do código. O texto é escrito depois da fatia 3, com
-os arquivos reais dos dois projetos lado a lado.
