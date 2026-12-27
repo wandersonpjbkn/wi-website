@@ -37,6 +37,8 @@ export const caseStudies: Partial<Record<string, CaseStudy>> = {
     ],
     result:
       'O app ficou com três destinos, e o catálogo virou uma tela só. Os filtros ficam no endereço: dá para mandar no grupo “terror com menos de 200 páginas” já filtrado. Os links antigos continuam funcionando.',
+    hindsight:
+      'Uma entrevista mais minuciosa antes de desenhar: que aplicativos o clube já usa, que problemas enfrenta neles e o que espera de um app de leitura.',
     authorship:
       'As decisões acima são minhas, e fui eu que escolhi o que entrou e o que saiu. Os estudos de tela, a especificação e parte do código foram feitos com ajuda de IA.',
   },

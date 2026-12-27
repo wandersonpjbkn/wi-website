@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 
 import { CaseStudySections } from '@/components/sections/CaseStudySections'
+import { ButtonLink } from '@/components/ui/Button'
 import { caseStudies } from '@/data/caseStudies'
 import { findProject, nextProject } from '@/data/projects'
 import { pageMeta } from '@/utils/pageMeta'
@@ -24,7 +25,7 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
   const project = findProject(params.slug)
   if (!project) return <NotFoundPage />
 
-  const { slug, name, summary, stack, tone, cover } = project
+  const { slug, name, summary, stack, tone, cover, link } = project
   const next = nextProject(slug)
   const study = caseStudies[slug]
 
@@ -54,6 +55,12 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
             <dd>{stack.join(' · ')}</dd>
           </div>
         </dl>
+        {link && (
+          <div className={styles.link}>
+            <ButtonLink to={link.url}>{link.label}</ButtonLink>
+            {link.note && <p>{link.note}</p>}
+          </div>
+        )}
         <div className={styles[cover.kind]}>
           {cover.images.map(image => (
             <img

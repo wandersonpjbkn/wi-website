@@ -17,5 +17,7 @@ export interface CaseStudy {
   problem: string
   decisions: Decision[]
   result: string
+  /** What I would do differently. */
+  hindsight: string
   authorship: string
 }

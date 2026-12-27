@@ -50,6 +50,9 @@ destinos diferentes para o mesmo livro.
 catálogo, com os filtros no endereço, no lugar de duas. Os endereços antigos, já
 enviados no grupo, levam ao filtro equivalente.
 
+**O que faria diferente.** Uma entrevista mais minuciosa: aplicativos que o clube
+já usa, problemas que enfrenta e o que espera de um app de leitura. Relato do autor.
+
 **Origem dos fatos** (repositório `ecos-literarios`)
 
 | Fato | Onde |
@@ -69,8 +72,8 @@ registra estudos de tela e etapas de código feitos com IA, e o caso diz isso.
 **Falta**
 
 - Algum efeito observado depois do redesenho, mesmo que um relato.
-- O que o autor faria diferente.
-- Link para o site: o catálogo no ar mostra nomes de membros do clube.
+- Decidir sobre o link para https://ecos-catalogo.onrender.com: o catálogo mostra
+  nomes de membros do clube, e o site pede para não aparecer em buscadores.
 
 ---
 
@@ -118,7 +121,8 @@ para cliente. O histórico do repositório registra commits feitos com IA.
 ## 3 · Storylic
 
 Jogo de contar histórias com cartas, em tempo real, jogado com o grupo no mesmo
-lugar e cada pessoa no próprio celular. Vue 3, TypeScript, Pinia e Socket.io.
+lugar e cada pessoa no próprio celular. Vue 3, TypeScript, Pinia e Socket.io. No ar em
+https://storylic.onrender.com, em servidor gratuito que demora a acordar.
 
 **Problema.** Na primeira partida com o grupo, a conexão caiu e o jogo não
 continuou: foi preciso parar e passar para outro jogo, que já estava preparado

@@ -25,6 +25,7 @@ export const projects: Project[] = [
       'O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem esperar por um deploy, nem por mim.',
     stack: ['Vue 3', 'Cloudflare Workers'],
     tone: 'lilac',
+    link: { url: 'https://purplecomunicacao.com.br', label: 'Abrir o site da Purple' },
     cover: {
       kind: 'screen',
       images: [screen('purple-services', 'Página de serviços do site da Purple Comunicação')],
@@ -37,6 +38,11 @@ export const projects: Project[] = [
       'Um jogo de contar histórias. Na primeira partida a conexão caiu, e a história ficou sem final. Agora o jogo espera quem cai.',
     stack: ['Vue 3', 'Socket.io'],
     tone: 'pink',
+    link: {
+      url: 'https://storylic.onrender.com',
+      label: 'Abrir o Storylic',
+      note: 'O servidor é gratuito e pode levar cerca de um minuto para acordar.',
+    },
     cover: {
       kind: 'phones',
       images: [

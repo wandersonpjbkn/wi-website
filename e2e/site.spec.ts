@@ -25,9 +25,19 @@ test('o caso do Ecos conta problema, decisões e resultado', async ({ page }) =>
     'O problema',
     'O que decidi',
     'O que mudou',
+    'O que eu faria diferente',
     'O que foi meu',
     'Tem algo em construção?',
   ])
+})
+
+test('o caso leva ao projeto no ar', async ({ page }) => {
+  await page.goto('/projetos/storylic')
+
+  await expect(page.getByRole('link', { name: 'Abrir o Storylic' })).toHaveAttribute(
+    'href',
+    'https://storylic.onrender.com'
+  )
 })
 
 test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {

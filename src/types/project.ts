@@ -14,6 +14,12 @@ export interface ProjectCover {
   note?: string
 }
 
+export interface ProjectLink {
+  url: string
+  label: string
+  note?: string
+}
+
 export interface Project {
   slug: string
   name: string
@@ -21,4 +27,5 @@ export interface Project {
   stack: string[]
   tone: ProjectTone
   cover: ProjectCover
+  link?: ProjectLink
 }
