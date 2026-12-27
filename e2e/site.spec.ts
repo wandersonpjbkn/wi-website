@@ -1,0 +1,65 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+const PAGES = ['/', '/sobre', '/projetos/ecos-literarios', '/projetos/purple', '/projetos/storylic']
+
+for (const path of PAGES) {
+  test(`${path} abre sem erro, sem rolagem lateral e sem falha automática de acessibilidade`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => message.type() === 'error' && errors.push(message.text()))
+
+    await page.goto(path, { waitUntil: 'networkidle' })
+
+    expect(errors).toEqual([])
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  })
+}
+
+test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.getByText('Vue 3 · Express · MongoDB').click({ force: true }) // o link cobre o texto de propósito
+
+  await expect(page).toHaveURL('/projetos/ecos-literarios')
+  await expect(page).toHaveTitle('Ecos Literários · wi studio')
+  await expect(page.getByRole('main')).toBeFocused()
+})
+
+test('"Projetos" no menu leva à lista a partir de outra página', async ({ page }) => {
+  await page.goto('/sobre', { waitUntil: 'networkidle' })
+  await page.getByRole('navigation').getByRole('link', { name: 'Projetos' }).click()
+
+  await expect(page).toHaveURL('/#projetos')
+  await expect(page.getByRole('heading', { name: 'Ecos Literários' })).toBeInViewport()
+})
+
+test('copia o e-mail e confirma', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await page.getByRole('navigation').getByRole('button').click()
+
+  await expect(page.getByRole('navigation').getByRole('button')).toHaveText('E-mail copiado')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
+})
+
+for (const path of ['/nao-existe', '/projetos/nao-existe']) {
+  test(`${path} diz que a página não existe`, async ({ page }) => {
+    await page.goto(path)
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página não existe.')
+    await expect(page).toHaveTitle('Página não encontrada · wi studio')
+  })
+}
+
+test.describe('sem JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('o conteúdo e a navegação continuam funcionando', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('link', { name: 'Ecos Literários' }).click()
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ecos Literários')
+  })
+})

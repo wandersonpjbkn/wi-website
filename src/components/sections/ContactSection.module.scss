@@ -1,0 +1,23 @@
+.contact {
+  padding-block: var(--space-section);
+  font-size: var(--text-lg);
+  text-align: center;
+
+  p {
+    margin-top: 1rem;
+  }
+}
+
+.email {
+  display: inline-block;
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-top: 1.75rem;
+}

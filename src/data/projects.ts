@@ -1,0 +1,69 @@
+import type { Project, ProjectImage } from '../types/project'
+
+const screen = (file: string, alt: string): ProjectImage => ({
+  src: `/images/projects/${file}.webp`,
+  alt,
+  width: 1600,
+  height: 1000,
+})
+
+const phone = (file: string, alt: string): ProjectImage => ({
+  src: `/images/projects/${file}.webp`,
+  alt,
+  width: 640,
+  height: 1280,
+})
+
+// The order is the order on the page: see docs/CASES.md.
+export const projects: Project[] = [
+  {
+    slug: 'ecos-literarios',
+    name: 'Ecos Literários',
+    summary: 'O catálogo de um clube de leitura, redesenhado depois de um “mas eu não indiquei esse livro”.',
+    stack: ['Vue 3', 'Express', 'MongoDB'],
+    tone: 'blue',
+    cover: {
+      kind: 'screen',
+      images: [
+        screen('ecos-catalog', 'Catálogo do Ecos Literários: os livros sem capa mostram o título no lugar dela'),
+      ],
+      note: 'O acervo e os nomes desta tela são de exemplo.',
+    },
+  },
+  {
+    slug: 'purple',
+    name: 'Purple Comunicação',
+    summary:
+      'O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem esperar por um deploy, nem por mim.',
+    stack: ['Vue 3', 'Cloudflare Workers'],
+    tone: 'lilac',
+    cover: {
+      kind: 'screen',
+      images: [screen('purple-services', 'Página de serviços do site da Purple Comunicação')],
+    },
+  },
+  {
+    slug: 'storylic',
+    name: 'Storylic',
+    summary:
+      'Um jogo de contar histórias. Na primeira partida a conexão caiu, e a história ficou sem final. Agora o jogo espera quem cai.',
+    stack: ['Vue 3', 'Socket.io'],
+    tone: 'pink',
+    cover: {
+      kind: 'phones',
+      images: [
+        phone('storylic-lobby', 'Sala do Storylic com três jogadores e a ordem dos turnos'),
+        phone('storylic-hand', 'Jogadora do Storylic montando a mão de cartas'),
+        phone('storylic-waiting', 'Jogador do Storylic esperando a vez'),
+      ],
+      note: 'Os nomes destas telas são de exemplo.',
+    },
+  },
+]
+
+export const findProject = (slug?: string) => projects.find(project => project.slug === slug)
+
+export const nextProject = (slug: string) => {
+  const index = projects.findIndex(project => project.slug === slug)
+  return projects[(index + 1) % projects.length]!
+}

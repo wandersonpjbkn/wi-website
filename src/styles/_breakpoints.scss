@@ -1,0 +1,7 @@
+$narrow: 860px;
+
+@mixin narrow {
+  @media (max-width: $narrow) {
+    @content;
+  }
+}

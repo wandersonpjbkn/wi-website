@@ -1,0 +1,71 @@
+@use '../styles/breakpoints' as *;
+
+.page {
+  padding-top: 0.5rem;
+}
+
+.opening {
+  padding: clamp(1.75rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem) 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.summary {
+  max-width: 45rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+  line-height: 1.4;
+}
+
+.stack {
+  margin: 0.625rem 0 2.75rem;
+  color: var(--ink-soft);
+}
+
+.screen img {
+  width: 100%;
+  border-radius: var(--radius-image) var(--radius-image) 0 0;
+  box-shadow: var(--shadow-screen);
+}
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.75rem, 3vw, 2.5rem);
+  max-height: 34rem;
+
+  img {
+    flex: 0 1 18rem;
+    min-width: 0;
+    align-self: flex-start;
+    border-radius: clamp(0.75rem, 2vw, 1.25rem);
+    box-shadow: var(--shadow-screen);
+  }
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+.next {
+  display: block;
+  margin-top: var(--space-section);
+  padding: clamp(1.75rem, 4vw, 3.5rem);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+
+  strong {
+    display: block;
+    font-size: var(--title-md);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  &:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}

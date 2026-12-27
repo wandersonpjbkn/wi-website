@@ -1,0 +1,81 @@
+@use '../styles/breakpoints' as *;
+
+.intro {
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.story {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin-top: 1.75rem;
+  font-size: var(--text-lg);
+}
+
+.section {
+  padding-top: var(--space-section);
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: 2rem;
+
+  article {
+    padding: 2rem;
+    border-radius: var(--radius-card);
+
+    &:nth-child(1) {
+      background: var(--blue);
+    }
+
+    &:nth-child(2) {
+      background: var(--yellow);
+    }
+
+    &:nth-child(3) {
+      background: var(--pink);
+    }
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+
+  p {
+    margin-top: 0.75rem;
+  }
+
+  @include narrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.career {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+  text-align: left;
+
+  td,
+  tbody th {
+    padding: 1.125rem 1rem 1.125rem 0;
+    border-bottom: 1px solid var(--mist-hover);
+    vertical-align: baseline;
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  td:first-child {
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  @include narrow {
+    font-size: var(--text-sm);
+  }
+}

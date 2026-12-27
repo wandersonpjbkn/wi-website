@@ -1,0 +1,53 @@
+.hero {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem);
+
+  h1 {
+    max-width: 61rem;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: 1.75rem;
+
+  p {
+    flex: 1 1 18rem;
+    max-width: 40rem;
+    font-size: var(--text-lg);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.about {
+  margin-top: var(--gap);
+}
+
+.panel {
+  padding: clamp(2rem, 6vw, 5rem);
+  border-radius: var(--radius-card);
+  background: var(--ink);
+  color: var(--paper);
+
+  h2 {
+    font-size: var(--title-lg);
+  }
+
+  :focus-visible {
+    outline-color: var(--paper);
+  }
+}
