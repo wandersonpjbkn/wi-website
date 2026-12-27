@@ -28,7 +28,7 @@
 | # | Fatia | Situação |
 | --- | --- | --- |
 | 1 | Definição: posicionamento, casos e textos | Em revisão |
-| 2 | Visual: duas ou três direções navegáveis | A fazer |
+| 2 | Visual: três direções navegáveis (Leitura, Vitrine e Estados) | Aguardando escolha |
 | 3 | Base em React e guia de Vue para React | A fazer |
 | 4 | Páginas de caso, acessibilidade, SEO e publicação | A fazer |
 
@@ -38,6 +38,6 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
-- **Referências visuais:** capturas de poulo.site e serhiirohachov.com, para a
-  fatia 2.
+- **Direção visual:** escolher uma das três, ou uma combinação, antes da fatia 3.
+- **Captura da Gears:** é o único caso ainda sem imagem.
 - **Fatos de cada caso:** ver "Falta" em [`CASES`](CASES.md).
