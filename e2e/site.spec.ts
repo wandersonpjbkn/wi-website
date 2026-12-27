@@ -38,7 +38,6 @@ test('o caso do Ecos conta problema, decisões e resultado', async ({ page }) =>
     'O que decidi',
     'O que mudou',
     'O que eu faria diferente',
-    'O que foi meu',
     'Tem algo em construção?',
   ])
 })

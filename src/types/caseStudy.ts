@@ -18,5 +18,4 @@ export interface CaseStudy {
   decisions: Decision[]
   result: string
   lookingBack: { title: 'O que eu faria diferente' | 'O próximo passo'; text: string }
-  authorship: string
 }

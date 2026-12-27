@@ -20,7 +20,8 @@ Este site não é um caso. Quem quiser avaliar o React chega ao código pelo rod
 5. **O que eu faria diferente.**
 6. **Próximo caso** e contato.
 
-Toda página diz **o que foi meu e o que foi de outra pessoa**. O uso de
+A ficha diz o papel do autor. Caso feito em equipe também separa **o que foi dele
+e o que foi de outras pessoas**; os três atuais não precisam dessa seção. O uso de
 IA aparece uma vez só, no Sobre, e não se repete nos casos (decisão do autor).
 
 ---
@@ -112,7 +113,7 @@ coletar dados e avaliar layout, fluxo e conversão. Relato do autor.
 | Regra das páginas de destino, decisão do dono em 2026-07-09 | `src/docs/CONVENTIONS.md` |
 | Conferência em produção | `src/docs/PROJECT_STATE.md` |
 
-**Autoria.** O autor é cofundador da empresa, e o caso diz isso: não é trabalho
+**Autoria.** O autor é cofundador da empresa: não é trabalho
 para cliente. As três decisões são dele. O histórico do repositório registra
 commits feitos com IA. Em desenvolvimento desde março de 2026, quando o
 repositório foi criado.

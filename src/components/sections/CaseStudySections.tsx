@@ -29,10 +29,5 @@ export const CaseStudySections = ({ study }: { study: CaseStudy }) => (
       <h2>{study.lookingBack.title}</h2>
       <p>{study.lookingBack.text}</p>
     </section>
-
-    <section className={styles.split}>
-      <h2>O que foi meu</h2>
-      <p>{study.authorship}</p>
-    </section>
   </>
 )
