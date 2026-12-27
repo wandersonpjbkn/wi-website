@@ -99,6 +99,11 @@ um post é compartilhado e receber conteúdo novo sem publicar o site de novo.
 **Resultado.** Cada post responde com título e prévia próprios sem executar
 JavaScript, conferido em produção em 2026-11-06.
 
+**O próximo passo.** O site foi publicado e já recebeu correções de indexação,
+prévia, pré-renderização e blog, guiadas por uma amostra pequena: revisores
+automáticos, Search Console e Analytics. O passo seguinte é ampliar o alcance para
+coletar dados e avaliar layout, fluxo e conversão. Relato do autor.
+
 **Origem dos fatos** (repositório `purple-website`)
 
 | Fato | Onde |
@@ -108,11 +113,12 @@ JavaScript, conferido em produção em 2026-11-06.
 | Conferência em produção | `src/docs/PROJECT_STATE.md` |
 
 **Autoria.** O autor é cofundador da empresa, e o caso diz isso: não é trabalho
-para cliente. O histórico do repositório registra commits feitos com IA.
+para cliente. As três decisões são dele. O histórico do repositório registra
+commits feitos com IA. Em desenvolvimento desde março de 2026, quando o
+repositório foi criado.
 
 **Falta**
 
-- Quem tomou as decisões 1 e 2.
 - Pendências do próprio site que um visitante atento nota: logo provisório, um
   número sem fonte no topo da Home e a Home servida sem posts a quem não executa
   JavaScript. As três constam em `src/docs/PROJECT_STATE.md` da Purple.
@@ -143,6 +149,10 @@ jogador da vez caía, a sala inteira congelava.
 quando a pessoa volta ao app. A interface passou por uma revisão de
 acessibilidade guiada pela WCAG 2.2 AA.
 
+**O que faria diferente.** Testar com usuários e ajustar layout e usabilidade a
+partir das impressões deles. Já houve partidas depois das melhorias, mas muito
+controladas; faltam sessões com menos roteiro. Relato do autor.
+
 **Origem dos fatos** (repositório `storylic`): `src/docs/UX_REVIEW.md`,
 `src/docs/ARCHITECTURE.md`, `src/docs/PROJECT_STATE.md`. A primeira partida
 e a publicação a partir de `develop`, que tem as proteções contra queda, são
@@ -150,11 +160,11 @@ relato do autor. No servidor (`storylic-api`), a vaga reservada e o avanço do
 turno estão em `src/handlers/rejoinGame.ts` e `src/utils/turns.ts`.
 
 **Autoria.** O histórico do repositório registra commits feitos com IA na
-reconexão, nos testes e na acessibilidade.
+reconexão, nos testes e na acessibilidade. Primeiro commit em 2025-10-06.
 
 **Falta**
 
-- Uma partida real com a versão atual. Até lá, o texto diz o que foi construído
+- Uma partida sem roteiro com a versão atual. Até lá, o texto diz o que foi construído
   para a queda, e não que o problema acabou.
 - Teste com leitor de tela em aparelho. Os docs dizem que ainda não foi feito,
   então o site não afirma conformidade com a WCAG.

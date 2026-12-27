@@ -34,8 +34,7 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
-- **Páginas de caso:** o Ecos está escrito e serve de molde. Purple e Storylic
-  ainda mostram só a abertura.
+- **Páginas de caso:** os três estão escritos e esperam a revisão do autor.
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
 - **Antes de publicar, no Ecos:** o `robots.txt` bloqueia os buscadores, que assim

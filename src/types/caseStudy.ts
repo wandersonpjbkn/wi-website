@@ -17,7 +17,6 @@ export interface CaseStudy {
   problem: string
   decisions: Decision[]
   result: string
-  /** What I would do differently. */
-  hindsight: string
+  lookingBack: { title: 'O que eu faria diferente' | 'O próximo passo'; text: string }
   authorship: string
 }

@@ -10,8 +10,8 @@ describe('projects', () => {
     expect(new Set(projects.map(({ slug }) => slug)).size).toBe(projects.length)
   })
 
-  it('todo caso escrito pertence a um projeto', () => {
-    expect(Object.keys(caseStudies).filter(slug => !findProject(slug))).toEqual([])
+  it('todo projeto tem o caso escrito', () => {
+    expect(Object.keys(caseStudies).sort()).toEqual(projects.map(({ slug }) => slug).sort())
   })
 
   it('toda imagem existe em public/', () => {

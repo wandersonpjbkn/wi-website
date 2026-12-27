@@ -26,8 +26,8 @@ export const CaseStudySections = ({ study }: { study: CaseStudy }) => (
     </section>
 
     <section className={styles.split}>
-      <h2>O que eu faria diferente</h2>
-      <p>{study.hindsight}</p>
+      <h2>{study.lookingBack.title}</h2>
+      <p>{study.lookingBack.text}</p>
     </section>
 
     <section className={styles.split}>
