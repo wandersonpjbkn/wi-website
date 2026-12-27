@@ -38,6 +38,9 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
   ainda mostram só a abertura.
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
+- **Antes de publicar, no Ecos:** o `robots.txt` bloqueia os buscadores, que assim
+  não leem o `noindex` da página. Com um link público, o endereço pode aparecer na
+  busca. A correção é liberar a leitura e manter o `noindex`.
 - **Hospedagem:** precisa servir `__spa-fallback.html` em endereço desconhecido,
   de preferência com status 404.
 - **Licença:** o rodapé diz "código aberto", e o repositório ainda não tem licença.

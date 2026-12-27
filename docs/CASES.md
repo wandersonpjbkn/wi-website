@@ -53,6 +53,9 @@ enviados no grupo, levam ao filtro equivalente.
 **O que faria diferente.** Uma entrevista mais minuciosa: aplicativos que o clube
 já usa, problemas que enfrenta e o que espera de um app de leitura. Relato do autor.
 
+**Link.** https://ecos-catalogo.onrender.com pode ser divulgado, mas não deve
+aparecer em buscadores (decisão do autor). Por isso o link leva `nofollow`.
+
 **Origem dos fatos** (repositório `ecos-literarios`)
 
 | Fato | Onde |
@@ -72,8 +75,6 @@ registra estudos de tela e etapas de código feitos com IA, e o caso diz isso.
 **Falta**
 
 - Algum efeito observado depois do redesenho, mesmo que um relato.
-- Decidir sobre o link para https://ecos-catalogo.onrender.com: o catálogo mostra
-  nomes de membros do clube, e o site pede para não aparecer em buscadores.
 
 ---
 

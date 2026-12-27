@@ -10,6 +10,7 @@ export const projects: Project[] = [
     summary: 'O catálogo de um clube de leitura, redesenhado depois de um “mas eu não indiquei esse livro”.',
     stack: ['Vue 3', 'Express', 'MongoDB'],
     tone: 'blue',
+    link: { url: 'https://ecos-catalogo.onrender.com', label: 'Abrir o Ecos', nofollow: true },
     cover: {
       kind: 'screen',
       images: [

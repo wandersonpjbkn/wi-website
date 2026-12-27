@@ -57,7 +57,12 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
         </dl>
         {link && (
           <div className={styles.link}>
-            <ButtonLink to={link.url}>{link.label}</ButtonLink>
+            <ButtonLink
+              to={link.url}
+              rel={link.nofollow ? 'nofollow' : undefined}
+            >
+              {link.label}
+            </ButtonLink>
             {link.note && <p>{link.note}</p>}
           </div>
         )}

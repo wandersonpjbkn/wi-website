@@ -18,6 +18,8 @@ export interface ProjectLink {
   url: string
   label: string
   note?: string
+  /** For sites that must stay out of search engines. */
+  nofollow?: boolean
 }
 
 export interface Project {

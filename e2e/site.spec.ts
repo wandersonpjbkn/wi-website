@@ -40,6 +40,12 @@ test('o caso leva ao projeto no ar', async ({ page }) => {
   )
 })
 
+test('o link do Ecos pede aos buscadores para não seguir', async ({ page }) => {
+  await page.goto('/projetos/ecos-literarios')
+
+  await expect(page.getByRole('link', { name: 'Abrir o Ecos' })).toHaveAttribute('rel', 'nofollow')
+})
+
 test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.getByText('Vue 3 · Express · MongoDB').click({ force: true }) // o link cobre o texto de propósito
