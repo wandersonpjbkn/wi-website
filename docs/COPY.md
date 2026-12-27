@@ -104,7 +104,7 @@ aparelho.
 > # Sou Wanderson PJ, desenvolvedor front-end.
 >
 > Trabalho com web desde 2015 e com front-end de produto desde 2019. Passei por
-> fintech, plataforma de vídeo e e-commerce, muitas vezes como o único front-end
+> fintech, plataforma de vídeo e e-commerce, mais de uma vez como único front-end
 > do time. Sem designer por perto, aprendi a decidir a interface além de
 > implementá-la.
 >
