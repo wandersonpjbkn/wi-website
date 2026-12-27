@@ -42,7 +42,7 @@ export const caseStudies: Partial<Record<string, CaseStudy>> = {
       text: 'Uma entrevista mais minuciosa antes de desenhar: que aplicativos o clube já usa, que problemas enfrenta neles e o que espera de um app de leitura.',
     },
     authorship:
-      'As decisões acima são minhas, e fui eu que escolhi o que entrou e o que saiu. Os estudos de tela, a especificação e parte do código foram feitos com ajuda de IA.',
+      'As decisões acima são minhas, e fui eu que escolhi o que entrou e o que saiu.',
   },
 
   purple: {
@@ -89,7 +89,7 @@ export const caseStudies: Partial<Record<string, CaseStudy>> = {
       text: 'As correções até aqui partiram de uma amostra pequena: alertas de revisores automáticos e ferramentas como Search Console e Analytics. Quero levar o site a mais gente, para ter dados que respondam perguntas como “este botão, neste lugar, ajuda ou atrapalha?” e “em que ponto do caminho as pessoas desistem?”.',
     },
     authorship:
-      'Sou cofundador da Purple, então este não é um trabalho para cliente. As decisões acima são minhas, e parte do código foi feita com ajuda de IA.',
+      'Sou cofundador da Purple, então este não é um trabalho para cliente. As decisões acima são minhas.',
   },
   storylic: {
     role: 'Design e desenvolvimento',
@@ -135,6 +135,6 @@ export const caseStudies: Partial<Record<string, CaseStudy>> = {
       text: 'Testaria com usuários e ajustaria o layout e o uso a partir do que eles dissessem. Já houve outras partidas, mas bem controladas. Falta ver o jogo numa mesa sem roteiro.',
     },
     authorship:
-      'O desenho, o jogo e o servidor são meus. Parte da reconexão, dos testes e da acessibilidade foi feita com ajuda de IA.',
+      'O desenho, o jogo e o servidor são meus.',
   },
 }

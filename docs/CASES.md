@@ -20,8 +20,8 @@ Este site não é um caso. Quem quiser avaliar o React chega ao código pelo rod
 5. **O que eu faria diferente.**
 6. **Próximo caso** e contato.
 
-Toda página diz **o que foi meu e o que foi de outra pessoa**. Quando a IA teve
-papel relevante, o texto diz isso em uma frase, sem citar ferramenta.
+Toda página diz **o que foi meu e o que foi de outra pessoa**. O uso de
+IA aparece uma vez só, no Sobre, e não se repete nos casos (decisão do autor).
 
 ---
 
@@ -70,7 +70,7 @@ aparecer em buscadores (decisão do autor). Por isso o link leva `nofollow`.
 **Autoria.** A pasta `design/` declara ter sido escrita por agentes de IA e
 marca à parte as decisões do autor. As três decisões deste caso são dele: a 2
 está marcada na pasta, e a 1 e a 3 foram confirmadas por ele. A pasta também
-registra estudos de tela e etapas de código feitos com IA, e o caso diz isso.
+registra estudos de tela e etapas de código feitos com IA.
 
 **Falta**
 
