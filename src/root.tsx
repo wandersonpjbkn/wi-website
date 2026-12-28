@@ -5,6 +5,7 @@ import { AppFooter } from '@/components/layout/AppFooter'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { ContactSection } from '@/components/sections/ContactSection'
 import { useFocusOnNavigation } from '@/hooks/useFocusOnNavigation'
+import { ErrorPage } from '@/pages/ErrorPage'
 import NotFoundPage, { meta as notFoundMeta } from '@/pages/NotFoundPage'
 
 import '@fontsource-variable/onest/index.css'
@@ -68,6 +69,12 @@ const Shell = ({ children }: { children: ReactNode }) => {
 export const HydrateFallback = () => (
   <Shell>
     <NotFoundPage />
+  </Shell>
+)
+
+export const ErrorBoundary = () => (
+  <Shell>
+    <ErrorPage />
   </Shell>
 )
 

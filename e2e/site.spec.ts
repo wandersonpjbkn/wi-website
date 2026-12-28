@@ -89,6 +89,23 @@ for (const [origin, from, link] of [
   })
 }
 
+test('uma página que quebra explica em português e tem saída', async ({ page }) => {
+  await page.goto('/sobre', { waitUntil: 'networkidle' })
+  await page.evaluate(() => {
+    const join = Array.prototype.join
+    Array.prototype.join = function (separator) {
+      if (separator === ' · ') throw new Error('injected')
+      return join.call(this, separator)
+    }
+  })
+  await page.getByRole('navigation').getByRole('link', { name: 'Projetos' }).click()
+
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página quebrou.')
+  await expect(page.getByRole('navigation')).toBeVisible()
+  await page.getByRole('link', { name: 'Voltar ao início' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Desenvolvo interfaces/)
+})
+
 test('copia o e-mail e confirma', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/', { waitUntil: 'networkidle' })
