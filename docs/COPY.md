@@ -48,7 +48,7 @@ que vem de variável de ambiente e não é escrito no repositório.
 
 > wi studio · web idea studio
 > CNPJ 44.669.574/0001-22 · Santa Bárbara d'Oeste, SP
-> LinkedIn · GitHub · Feito em React, com código aberto
+> LinkedIn · GitHub · Feito em React
 
 **Página não encontrada**
 

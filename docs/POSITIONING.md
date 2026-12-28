@@ -25,7 +25,7 @@ O site precisa responder, nesta ordem:
 | Entende de gente, não só de tela | Psicologia, MBA em UX Research e o vocabulário do Ecos |
 | Cuida do que acontece fora do caminho feliz | Queda de rede e retomada no Storylic |
 | Cuida do que vem depois do lançamento | Publicação e monitoramento na Purple |
-| Trabalha em React | O próprio site, com código aberto |
+| Trabalha em React | O próprio site |
 
 ## React
 

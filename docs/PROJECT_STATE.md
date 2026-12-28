@@ -40,5 +40,4 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
   texto mora: [`COPY`](COPY.md).
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
-- **Licença:** o rodapé diz "código aberto", e o repositório ainda não tem licença.
 - **Fatos de cada caso:** ver "Falta" em [`CASES`](CASES.md).

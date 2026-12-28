@@ -17,9 +17,7 @@ export const AppFooter = () => (
         <li>
           <a href={contact.github}>GitHub</a>
         </li>
-        <li>
-          Feito em React, com <a href={contact.repository}>código aberto</a>
-        </li>
+        <li>Feito em React.</li>
       </ul>
     </div>
   </footer>
