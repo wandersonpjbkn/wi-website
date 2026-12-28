@@ -57,9 +57,9 @@ const HomePage = () => (
 
     <section className={`container ${styles.about}`}>
       <div className={styles.panel}>
-        <h2>A pessoa detrás das telas</h2>
+        <h2>Por trás das telas</h2>
         <div className={styles.row}>
-          <p>De formação em tech e psicologia a corridas, estudos e origamis.</p>
+          <p>De formação em tecnologia e psicologia a corridas, estudos sobre design e origamis.</p>
           <ButtonLink
             variant="secondary"
             to="/sobre"

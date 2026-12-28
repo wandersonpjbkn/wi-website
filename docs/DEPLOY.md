@@ -8,7 +8,7 @@ criar o serviço pelo painel.
 
 1. **New > Static Site**, com o repositório `wi-website`.
 2. **Build Command:** `yarn install --frozen-lockfile && yarn build`. **Publish Directory:** `build/client`.
-3. **Variáveis:** `VITE_BASE_EMAIL` e `VITE_CDN_URL=https://cdn.wistudio.com.br` (sem uma
+3. **Variáveis:** `VITE_BASE_EMAIL`, `VITE_BASE_PHONE` e `VITE_CDN_URL=https://cdn.wistudio.com.br` (sem uma
    delas o build para) e `VITE_SITE_URL=https://wistudio.com.br`.
 4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.
 5. **Custom Domains:** `wistudio.com.br`, e criar no DNS os registros que o Render pedir.

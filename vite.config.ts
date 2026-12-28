@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { reactRouter } from '@react-router/dev/vite'
 import { defineConfig, type Plugin } from 'vite'
 
-const REQUIRED = ['VITE_BASE_EMAIL', 'VITE_CDN_URL']
+const REQUIRED = ['VITE_BASE_EMAIL', 'VITE_BASE_PHONE', 'VITE_CDN_URL']
 
 const requireEnv = (): Plugin => {
   let missing: string[] = []

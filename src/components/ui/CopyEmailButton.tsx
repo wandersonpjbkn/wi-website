@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { CopyStatusMessage } from '@/components/ui/CopyStatusMessage'
 import { useCopyEmail, type CopyStatus } from '@/hooks/useCopyEmail'
-import { showEmailPopover } from '@/utils/emailPopover'
 
 import styles from './CopyEmailButton.module.scss'
 
@@ -12,26 +12,16 @@ const labels: Record<CopyStatus, string> = {
   failed: 'Não copiou',
 }
 
-const announcements: Record<CopyStatus, string> = {
-  idle: '',
-  copied: 'E-mail copiado',
-  failed: 'Não foi possível copiar.',
-}
-
 type CopyEmailButtonProps = Pick<ComponentProps<typeof Button>, 'variant' | 'size'>
 
 export const CopyEmailButton = (props: CopyEmailButtonProps) => {
   const { status, copy } = useCopyEmail()
 
-  const copyOrShowAddress = async () => {
-    if (!(await copy())) showEmailPopover()
-  }
-
   return (
     <>
       <Button
         {...props}
-        onClick={copyOrShowAddress}
+        onClick={copy}
       >
         <span
           className={styles.label}
@@ -40,12 +30,7 @@ export const CopyEmailButton = (props: CopyEmailButtonProps) => {
           {labels[status]}
         </span>
       </Button>
-      <span
-        role="status"
-        className="visually-hidden"
-      >
-        {announcements[status]}
-      </span>
+      <CopyStatusMessage status={status} />
     </>
   )
 }

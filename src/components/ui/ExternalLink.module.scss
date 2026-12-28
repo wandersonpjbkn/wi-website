@@ -1,15 +1,14 @@
+@use '@/styles/links' as *;
+
 .link {
+  @include dashed-link;
+
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 2.75rem;
   font-size: var(--text-lg);
   font-weight: 600;
-  text-decoration: underline dashed 1px;
-
-  &:hover {
-    text-decoration-style: solid;
-  }
 
   svg {
     width: 0.875rem;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 import { contact } from '@/data/contact'
+import { showEmailPopover } from '@/utils/emailPopover'
 
 export type CopyStatus = 'idle' | 'copied' | 'failed'
 
@@ -19,10 +20,9 @@ export const useCopyEmail = () => {
     try {
       await navigator.clipboard.writeText(contact.email)
       setResult({ status: 'copied' })
-      return true
     } catch {
       setResult({ status: 'failed' })
-      return false
+      showEmailPopover()
     }
   }
 

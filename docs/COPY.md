@@ -41,8 +41,11 @@ Título e descrição que aparecem na busca ficam em `meta`, no topo de cada pá
 Depois do clique, o botão mostra **E-mail copiado** por alguns segundos, e a
 mudança é anunciada a leitores de tela. Se o navegador não deixar copiar, o
 botão mostra **Não copiou**, e o endereço aparece na base da tela, já em foco, com
-**Copie por aqui:** e **Fechar**. A seção de contato fecha todas as páginas e sempre mostra o endereço,
+**Copie por aqui:** e **Fechar**. A seção de contato fecha todas as páginas, e o link dela abre o e-mail com o endereço,
 que vem de variável de ambiente e não é escrito no repositório.
+
+Na seção de contato, quem copia é um ícone ao lado do link, que mostra um sinal de
+confirmação.
 
 **Rodapé**
 
@@ -96,9 +99,9 @@ aparelho.
 
 ### Sobre, em resumo
 
-> ## A pessoa detrás das telas
+> ## Por trás das telas
 >
-> De formação em tech e psicologia a corridas, estudos e origamis.
+> De formação em tecnologia e psicologia a corridas, estudos sobre design e origamis.
 >
 > [Mais sobre mim]
 
@@ -108,7 +111,14 @@ aparelho.
 >
 > Me conte o que é e em que ponto está.
 >
-> [Copiar e-mail] · LinkedIn
+> [Encaminhe no meu e-mail], com um ícone que copia o endereço
+>
+> OU
+>
+> [Conversar no WhatsApp] [LinkedIn]
+
+O WhatsApp abre com a mensagem pronta: "Olá, Wanderson! Vi o seu portfólio e quero
+conversar."
 
 ---
 

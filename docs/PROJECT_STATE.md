@@ -13,9 +13,9 @@
 - **Páginas:** Home, caso (`/projetos/:slug`) e Sobre.
 - **React** é requisito do projeto. O site da Purple, em Vue, é referência de
   estrutura; nada de código, conteúdo ou identidade é herdado dele.
-- **Contato por variável de ambiente:** o e-mail entra no build por
-  `VITE_BASE_EMAIL`, como na Purple, e o repositório leva só um `.env.example`
-  sem o valor. Isso o mantém fora do código, não do site: ele aparece na página.
+- **Contato por variável de ambiente:** o e-mail e o número do WhatsApp entram no
+  build por `VITE_BASE_EMAIL` e `VITE_BASE_PHONE`, como na Purple, e o repositório leva só um `.env.example`
+  sem os valores. Isso os mantém fora do código, não do site: os dois saem na página.
 - **Hospedagem:** Render, como site estático. Ver [`DEPLOY`](DEPLOY.md).
 - **Idioma:** conteúdo e docs em português; código, identificadores e commits em
   inglês.

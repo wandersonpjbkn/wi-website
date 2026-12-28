@@ -1,0 +1,7 @@
+@mixin dashed-link {
+  text-decoration: underline dashed 1px;
+
+  &:hover {
+    text-decoration-style: solid;
+  }
+}

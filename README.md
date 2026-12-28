@@ -13,8 +13,9 @@ cp .env.example .env
 yarn dev
 ```
 
-O e-mail de contato vem de `VITE_BASE_EMAIL`, e o endereço das imagens, de
-`VITE_CDN_URL`, os dois no `.env`. Sem um deles, o build para. As imagens ficam fora do
+O e-mail de contato vem de `VITE_BASE_EMAIL`, o número do WhatsApp, de `VITE_BASE_PHONE`
+(com 55 e DDD), e o endereço das imagens, de `VITE_CDN_URL`, todos no `.env`. Sem um
+deles, o build para. As imagens ficam fora do
 repositório: ver [Publicação](docs/DEPLOY.md).
 
 ## Comandos

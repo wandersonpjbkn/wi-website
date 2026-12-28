@@ -49,5 +49,6 @@ O site não explica o nome.
 - **Barras ou notas de habilidade:** não têm unidade de medida.
 - **Blog, formulário e aviso de cookies:** nenhum responde às quatro perguntas.
 - **Preço.**
-- **Endereço e telefone:** o contato é por e-mail e LinkedIn.
+- **Endereço.** O contato é por WhatsApp, LinkedIn e e-mail, e o número não aparece
+  escrito na tela.
 - **Trabalho atual como caso:** aparece só na trajetória, com cargo e período.

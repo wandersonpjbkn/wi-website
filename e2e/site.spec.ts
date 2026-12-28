@@ -134,6 +134,17 @@ test('o link do Ecos pede aos buscadores para não seguir', async ({ page }) => 
   await expect(page.getByRole('link', { name: 'Ecos Literários', exact: true })).toHaveAttribute('rel', 'nofollow')
 })
 
+for (const path of PAGES) {
+  test(`${path} oferece a conversa no WhatsApp com a mensagem pronta`, async ({ page }) => {
+    await page.goto(path)
+
+    const link = page.getByRole('main').getByRole('link', { name: 'Conversar no WhatsApp' })
+    const url = new URL((await link.getAttribute('href'))!)
+    expect(url.origin + url.pathname).toBe('https://wa.me/5511900000000')
+    expect(url.searchParams.get('text')).toBe('Olá, Wanderson! Vi o seu portfólio e quero conversar.')
+  })
+}
+
 test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   await page.getByText('Vue 3 · Express · MongoDB').click({ force: true })
@@ -192,6 +203,26 @@ test('copia o e-mail e confirma', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
 })
 
+test('a seção de contato oferece o e-mail ou uma conversa', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const contact = page.locator('main section').last()
+
+  await expect(contact.getByRole('link')).toHaveText(['Encaminhe no meu e-mail', 'Conversar no WhatsApp', 'LinkedIn'])
+  await expect(contact.getByRole('link').first()).toHaveAttribute('href', 'mailto:contato@example.com')
+  await expect(contact.getByRole('link').first()).toHaveCSS('text-decoration-style', 'dashed')
+  await expect(contact.getByText('ou', { exact: true })).toBeVisible()
+
+  const copy = contact.getByRole('button', { name: 'Copiar e-mail' })
+  const icon = await copy.innerHTML()
+  const box = (await copy.boundingBox())!
+  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
+  await copy.click()
+  await expect(contact.getByRole('status')).toHaveText('E-mail copiado')
+  expect(await copy.innerHTML()).not.toBe(icon)
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
+})
+
 test.describe('quando o navegador não deixa copiar', () => {
   test.use({ viewport: { width: 320, height: 640 } })
 
@@ -215,7 +246,8 @@ test.describe('quando o navegador não deixa copiar', () => {
       const address = page.locator('[popover]:popover-open').getByRole('link', { name: 'contato@example.com' })
       await expect(address).toBeFocused()
       await expect(address).toBeInViewport({ ratio: 1 })
-      await expect(button).toHaveText('Não copiou')
+      if (region !== 'contact') await expect(button).toHaveText('Não copiou')
+      await expect(button.locator('xpath=following-sibling::*[@role="status"]')).toHaveText('Não foi possível copiar.')
       expect(await button.evaluate(element => element.clientWidth)).toBe(width)
 
       await page.keyboard.press('Escape')
