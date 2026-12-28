@@ -13,7 +13,8 @@ cp .env.example .env
 yarn dev
 ```
 
-O e-mail de contato vem de `VITE_BASE_EMAIL`, no `.env`. Sem ele, o build para.
+O e-mail de contato vem de `VITE_BASE_EMAIL`, e o endereço das fotos do Sobre, de
+`VITE_CDN_URL`, os dois no `.env`. Sem um deles, o build para.
 
 ## Comandos
 

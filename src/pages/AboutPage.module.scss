@@ -1,15 +1,40 @@
 @use '../styles/breakpoints' as *;
 
 .intro {
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
-}
-
-.story {
   display: grid;
-  gap: 1.25rem;
-  max-width: 44rem;
-  margin-top: 1.75rem;
-  font-size: var(--text-lg);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  column-gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+
+  > * {
+    grid-column: 1;
+  }
+
+  p {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+    font-size: var(--text-lg);
+  }
+
+  h1 + p {
+    margin-top: 1.75rem;
+  }
+
+  img {
+    grid-row: 1 / span 6;
+    grid-column: 2;
+    border-radius: var(--radius-image);
+    background: var(--mist);
+  }
+
+  @include narrow {
+    display: block;
+
+    img {
+      width: min(100%, 16rem);
+      margin-top: 1.5rem;
+    }
+  }
 }
 
 .section {

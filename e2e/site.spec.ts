@@ -1,7 +1,13 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const PAGES = ['/', '/sobre', '/projetos/ecos-literarios', '/projetos/purple', '/projetos/storylic']
+
+test.beforeEach(({ page }) =>
+  page.route('https://cdn.example.com/**', route =>
+    route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' })
+  )
+)
 
 for (const path of PAGES) {
   test(`${path} abre sem erro, sem rolagem lateral e sem falha automática de acessibilidade`, async ({ page }) => {
@@ -58,6 +64,66 @@ test('os casos seguem em ordem e o último leva ao Sobre', async ({ page }) => {
   await page.getByRole('link', { name: 'Mais sobre mim' }).click()
 
   await expect(page).toHaveURL('/sobre')
+})
+
+test('o Sobre termina levando ao caso do Ecos', async ({ page }) => {
+  await page.goto('/sobre', { waitUntil: 'networkidle' })
+
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+    'Como trabalho',
+    'Por onde passei',
+    'Fora da tela',
+    'De volta à tela',
+    'Tem algo em construção?',
+  ])
+  await page.getByRole('link', { name: 'Ver o caso do Ecos' }).click()
+  await expect(page).toHaveURL('/projetos/ecos-literarios')
+})
+
+test('as fotos do Sobre vêm da CDN e têm descrição', async ({ page }) => {
+  await page.goto('/sobre')
+  const photos = await page
+    .getByRole('main')
+    .locator('img')
+    .evaluateAll(images => images.map(image => [image.getAttribute('src'), image.getAttribute('alt')]))
+
+  expect(photos.map(([src]) => src)).toEqual(
+    ['portrait', 'running', 'origami', 'skates', 'concert', 'event', 'club'].map(
+      file => `https://cdn.example.com/sections/${file}.webp`
+    )
+  )
+  expect(photos.every(([, alt]) => alt)).toBe(true)
+})
+
+test.describe('no computador, as fotos do Sobre', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  const spreadWidth = async (page: Page, top: number) => {
+    await page.goto('/sobre', { waitUntil: 'networkidle' })
+    const photos = page.getByRole('main').locator('img[src*="running"], img[src*="event"]')
+    await photos.first().evaluate((image, y) => scrollTo(0, image.parentElement!.offsetTop - y), top)
+    await page.waitForTimeout(100)
+    const [first, last] = await photos.evaluateAll(images => images.map(image => image.getBoundingClientRect().x))
+    return last! - first!
+  }
+
+  test('se abrem com a rolagem', async ({ page }) => {
+    expect(await spreadWidth(page, 200)).toBeGreaterThan((await spreadWidth(page, 760)) + 300)
+  })
+
+  test('ficam paradas para quem pede menos movimento', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    expect(await spreadWidth(page, 200)).toBeCloseTo(await spreadWidth(page, 760), 0)
+  })
+})
+
+test('sem as fotos, o Sobre continua legível e com saída', async ({ page }) => {
+  await page.route('https://cdn.example.com/**', route => route.abort())
+  await page.goto('/sobre')
+
+  await expect(page.getByText('Também ajudei a fundar um clube de leitura')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Ver o caso do Ecos' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
 
 test('o link do Ecos pede aos buscadores para não seguir', async ({ page }) => {

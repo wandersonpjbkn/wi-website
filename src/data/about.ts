@@ -1,3 +1,30 @@
+import type { ProjectImage } from '@/types/project'
+import { cdnAsset } from '@/utils/cdnAsset'
+
+const photo = (file: string, alt: string, width = 960, height = 1200): ProjectImage => ({
+  src: cdnAsset(`sections/${file}.webp`),
+  alt,
+  width,
+  height,
+})
+
+export const portrait = photo('portrait', 'Wanderson, de óculos e com fones no pescoço, olha para a câmera')
+
+export const offScreenPhotos = [
+  photo('running', 'Wanderson corre em uma avenida arborizada'),
+  photo('origami', 'Buquê de flores de origami, do tamanho de uma mão'),
+  photo('skates', 'Patins brancos ao lado de um capacete azul-esverdeado'),
+  photo('concert', 'Palco iluminado visto do meio da plateia'),
+  photo('event', 'Wanderson, de crachá, na equipe de um evento de anime'),
+]
+
+export const clubPhoto = photo(
+  'club',
+  'Wanderson e o clube de leitura, com livros nas mãos. Os outros rostos estão borrados',
+  1160,
+  864
+)
+
 export const principles = [
   {
     title: 'Pergunto antes de desenhar.',

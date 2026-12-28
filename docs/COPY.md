@@ -127,6 +127,9 @@ aparelho.
 > No meio do caminho me formei em Psicologia e fiz um MBA em UX Research. As duas
 > me deixaram mais desconfiado de respostas rápidas, principalmente das minhas.
 >
+> Sigo estudando o que há de novo em design e tecnologia no Nielsen Norman Group,
+> no daily.dev e em outros canais.
+>
 > ## Como trabalho
 >
 > **Pergunto antes de desenhar.** O pedido costuma chegar com a solução pronta.
@@ -146,6 +149,20 @@ aparelho.
 > | 2022 – 2023 | Panda Video | Front-end |
 > | 2019 – 2021 | Grupo Thutor | Front-end |
 > | 2015 – 2019 | Perfect Image | Webmaster |
+>
+> ## Fora da tela
+>
+> Corro, faço origamis, principalmente flores, me arrisco no patins, vou a shows e
+> museus e trabalho em eventos da região.
+>
+> ## De volta à tela
+>
+> Também ajudei a fundar um clube de leitura e fiz o catálogo dele. Nos livros, a
+> tela dizia: *indicado por* / "mas eu não indiquei esse livro"
+>
+> A resposta veio de um membro. No app inteiro, a palavra virou "mencionado por".
+>
+> [Ver o caso do Ecos]
 >
 > [Baixar currículo em PDF]
 

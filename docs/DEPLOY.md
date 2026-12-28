@@ -8,8 +8,8 @@ criar o serviço pelo painel.
 
 1. **New > Static Site**, com o repositório `wi-website`.
 2. **Build Command:** `yarn install --frozen-lockfile && yarn build`. **Publish Directory:** `build/client`.
-3. **Variáveis:** `VITE_BASE_EMAIL` (sem ela o build para) e
-   `VITE_SITE_URL=https://wistudio.com.br`.
+3. **Variáveis:** `VITE_BASE_EMAIL` e `VITE_CDN_URL=https://cdn.wistudio.com.br` (sem uma
+   delas o build para) e `VITE_SITE_URL=https://wistudio.com.br`.
 4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.
 5. **Custom Domains:** `wistudio.com.br`, e criar no DNS os registros que o Render pedir.
 
@@ -25,6 +25,11 @@ criar o serviço pelo painel.
 - **O `404.html` também nasce no build**, como cópia da página genérica do React
   Router. Cada endereço válido tem HTML próprio, então ela só aparece no que não existe.
 - **Cache longo só em `/assets`**, porque o nome desses arquivos muda com o conteúdo.
+- **As fotos do Sobre ficam em um R2 da Cloudflare**, na pasta `sections/`, e o build
+  completa o endereço com `VITE_CDN_URL`, sem barra no fim. Em
+  desenvolvimento, o endereço é o `r2.dev`; em produção, `https://cdn.wistudio.com.br`,
+  porque o `r2.dev` tem limite de acessos. Fonte:
+  https://developers.cloudflare.com/r2/buckets/public-buckets/
 
 ## Conferir depois de publicar
 
