@@ -4,6 +4,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
 import { AppFooter } from '@/components/layout/AppFooter'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { ContactSection } from '@/components/sections/ContactSection'
+import { EmailPopover } from '@/components/ui/EmailPopover'
 import { useFocusOnNavigation } from '@/hooks/useFocusOnNavigation'
 import { ErrorPage } from '@/pages/ErrorPage'
 import NotFoundPage, { meta as notFoundMeta } from '@/pages/NotFoundPage'
@@ -62,6 +63,7 @@ const Shell = ({ children }: { children: ReactNode }) => {
         <ContactSection />
       </main>
       <AppFooter />
+      <EmailPopover />
     </>
   )
 }

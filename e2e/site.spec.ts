@@ -115,6 +115,43 @@ test('copia o e-mail e confirma', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
 })
 
+test.describe('quando o navegador não deixa copiar', () => {
+  test.use({ viewport: { width: 320, height: 640 } })
+
+  for (const region of ['navigation', 'main', 'contact'] as const) {
+    test(`o endereço aparece na tela (${region})`, async ({ page }) => {
+      await page.goto('/', { waitUntil: 'networkidle' })
+      await page.evaluate(() =>
+        Object.defineProperty(navigator, 'clipboard', {
+          value: { writeText: () => Promise.reject(new Error('denied')) },
+        })
+      )
+      const buttons = {
+        navigation: page.getByRole('navigation').getByRole('button'),
+        main: page.locator('main section').first().getByRole('button'),
+        contact: page.locator('main section').last().getByRole('button'),
+      }
+      const button = buttons[region]
+      const width = await button.evaluate(element => element.clientWidth)
+      await button.press('Enter')
+
+      const address = page.locator('[popover]:popover-open').getByRole('link', { name: 'contato@example.com' })
+      await expect(address).toBeFocused()
+      await expect(address).toBeInViewport({ ratio: 1 })
+      await expect(button).toHaveText('Não copiou')
+      expect(await button.evaluate(element => element.clientWidth)).toBe(width)
+
+      await page.keyboard.press('Escape')
+      await expect(address).toBeHidden()
+      await expect(button).toBeFocused()
+
+      await button.press('Enter')
+      await page.getByRole('button', { name: 'Fechar' }).click()
+      await expect(address).toBeHidden()
+    })
+  }
+})
+
 for (const [slug, name, legible] of [
   ['ecos-literarios', 'Ecos Literários', 576],
   ['purple', 'Purple Comunicação', 576],

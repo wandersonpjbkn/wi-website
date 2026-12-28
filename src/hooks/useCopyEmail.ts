@@ -19,8 +19,10 @@ export const useCopyEmail = () => {
     try {
       await navigator.clipboard.writeText(contact.email)
       setResult({ status: 'copied' })
+      return true
     } catch {
       setResult({ status: 'failed' })
+      return false
     }
   }
 

@@ -40,8 +40,8 @@ Título e descrição que aparecem na busca ficam em `meta`, no topo de cada pá
 
 Depois do clique, o botão mostra **E-mail copiado** por alguns segundos, e a
 mudança é anunciada a leitores de tela. Se o navegador não deixar copiar, o
-botão mostra **Não copiou**, e o leitor de tela ouve onde o endereço está
-escrito. A seção de contato fecha todas as páginas e sempre mostra o endereço,
+botão mostra **Não copiou**, e o endereço aparece na base da tela, já em foco, com
+**Copie por aqui:** e **Fechar**. A seção de contato fecha todas as páginas e sempre mostra o endereço,
 que vem de variável de ambiente e não é escrito no repositório.
 
 **Rodapé**

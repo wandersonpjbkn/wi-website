@@ -1,0 +1,11 @@
+.label {
+  display: inline-grid;
+  justify-items: center;
+
+  &::after {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    content: attr(data-widest);
+  }
+}
