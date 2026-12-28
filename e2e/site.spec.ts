@@ -115,6 +115,53 @@ test('copia o e-mail e confirma', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
 })
 
+for (const [slug, name, legible] of [
+  ['ecos-literarios', 'Ecos Literários', 576],
+  ['purple', 'Purple Comunicação', 576],
+  ['storylic', 'Storylic', 192],
+] as const) {
+  test(`no celular, a capa de ${name} fica em tamanho legível`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const coverWidth = () =>
+      page
+        .getByRole('main')
+        .locator(`img[src*="${slug.split('-')[0]}"]`)
+        .first()
+        .evaluate(image => image.getBoundingClientRect().width)
+
+    await page.goto('/')
+    expect(await coverWidth()).toBeGreaterThanOrEqual(legible)
+    await page.goto(`/projetos/${slug}`)
+    expect(await coverWidth()).toBeGreaterThanOrEqual(legible)
+  })
+}
+
+test('nos cards empilhados, Ecos e Purple usam a mesma escala', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 })
+  await page.goto('/')
+  const widths = await page
+    .locator('article img:first-child')
+    .evaluateAll(images => images.slice(0, 2).map(image => image.getBoundingClientRect().width))
+
+  expect(widths[0]).toBe(widths[1])
+})
+
+test('no hover, a capa do card não perde o topo', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const card = page.locator('article').first()
+  await card.hover()
+  await expect.poll(() => card.locator('img').evaluate(image => image.parentElement!.getAnimations().length)).toBe(0)
+
+  expect(
+    await card
+      .locator('img')
+      .evaluate(
+        image => image.getBoundingClientRect().top - image.closest('div')!.parentElement!.getBoundingClientRect().top
+      )
+  ).toBeGreaterThanOrEqual(0)
+})
+
 for (const path of ['/nao-existe', '/projetos/nao-existe']) {
   test(`${path} diz que a página não existe`, async ({ page }) => {
     const response = await page.goto(path)
