@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { CopyEmailIcon } from '@/components/ui/CopyEmailIcon'
 import { CopyStatusMessage } from '@/components/ui/CopyStatusMessage'
 import { useCopyEmail, type CopyStatus } from '@/hooks/useCopyEmail'
 
@@ -12,9 +13,11 @@ const labels: Record<CopyStatus, string> = {
   failed: 'Não copiou',
 }
 
-type CopyEmailButtonProps = Pick<ComponentProps<typeof Button>, 'variant' | 'size'>
+interface CopyEmailButtonProps extends Pick<ComponentProps<typeof Button>, 'variant' | 'size'> {
+  iconOnPhone?: boolean
+}
 
-export const CopyEmailButton = (props: CopyEmailButtonProps) => {
+export const CopyEmailButton = ({ iconOnPhone = false, ...props }: CopyEmailButtonProps) => {
   const { status, copy } = useCopyEmail()
 
   return (
@@ -23,8 +26,16 @@ export const CopyEmailButton = (props: CopyEmailButtonProps) => {
         {...props}
         onClick={copy}
       >
+        {iconOnPhone && (
+          <span className={styles.icon}>
+            <CopyEmailIcon
+              status={status}
+              idle="mail"
+            />
+          </span>
+        )}
         <span
-          className={styles.label}
+          className={iconOnPhone ? `${styles.label} ${styles.hiddenOnPhone}` : styles.label}
           data-widest={labels.copied}
         >
           {labels[status]}

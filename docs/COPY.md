@@ -44,8 +44,8 @@ botão mostra **Não copiou**, e o endereço aparece na base da tela, já em foc
 **Copie por aqui:** e **Fechar**. A seção de contato fecha todas as páginas, e o link dela abre o e-mail com o endereço,
 que vem de variável de ambiente e não é escrito no repositório.
 
-Na seção de contato, quem copia é um ícone ao lado do link, que mostra um sinal de
-confirmação.
+No celular, o botão do topo vira um ícone de e-mail, e na seção de contato quem copia é
+um ícone ao lado do endereço. Os dois mostram um sinal de confirmação ao copiar.
 
 **Rodapé**
 

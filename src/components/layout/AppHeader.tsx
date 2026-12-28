@@ -18,7 +18,10 @@ export const AppHeader = () => (
     >
       <Link to="/#projetos">Projetos</Link>
       <NavLink to="/sobre">Sobre</NavLink>
-      <CopyEmailButton size="small" />
+      <CopyEmailButton
+        size="small"
+        iconOnPhone
+      />
     </nav>
   </header>
 )

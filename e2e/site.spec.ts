@@ -203,6 +203,23 @@ test('copia o e-mail e confirma', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
 })
 
+for (const width of [320, 360, 390, 430]) {
+  test(`a ${width} px, o topo cabe em uma linha, com um ícone para copiar o e-mail`, async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.setViewportSize({ width, height: 700 })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    const header = page.getByRole('banner')
+    const copy = header.getByRole('button', { name: 'Copiar e-mail' })
+
+    expect((await header.boundingBox())!.height).toBeLessThanOrEqual(80)
+    expect((await copy.boundingBox())!.width).toBe(44)
+    await expect(copy.locator('svg')).toBeVisible()
+    await copy.click()
+    await expect(header.getByRole('status')).toHaveText('E-mail copiado')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('contato@example.com')
+  })
+}
+
 test('a seção de contato oferece o e-mail ou uma conversa', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/', { waitUntil: 'networkidle' })

@@ -1,7 +1,14 @@
 $narrow: 860px;
+$phone: 479px;
 
 @mixin narrow {
   @media (max-width: $narrow) {
+    @content;
+  }
+}
+
+@mixin phone {
+  @media (max-width: $phone) {
     @content;
   }
 }
