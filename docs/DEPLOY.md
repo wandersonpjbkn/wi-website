@@ -7,7 +7,7 @@ criar o serviço pelo painel.
 ## Criar pelo painel
 
 1. **New > Static Site**, com o repositório `wi-website`.
-2. **Build Command:** `yarn install --frozen-lockfile && yarn build`. **Publish Directory:** `build/client`.
+2. **Build Command:** `yarn install --frozen-lockfile && yarn build && yarn images:check`. **Publish Directory:** `build/client`.
 3. **Variáveis:** `VITE_BASE_EMAIL`, `VITE_BASE_PHONE` e `VITE_CDN_URL=https://cdn.wistudio.com.br` (sem uma
    delas o build para) e `VITE_SITE_URL=https://wistudio.com.br`.
 4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.
@@ -28,7 +28,8 @@ criar o serviço pelo painel.
 - **As imagens ficam em um R2 da Cloudflare**, fora do repositório: `sections/` (fotos do
   Sobre), `projects/` (telas dos casos) e `share/` (imagens de compartilhamento). O build
   completa o endereço com `VITE_CDN_URL`, sem barra no fim. Imagem nova vai para o R2 antes
-  da publicação; `yarn build` e `yarn images:check` apontam a que faltar. Em
+  da publicação; o `yarn images:check`, no fim do
+  build do Render, para a publicação se faltar alguma. Em
   desenvolvimento, o endereço é o `r2.dev`; em produção, `https://cdn.wistudio.com.br`,
   porque o `r2.dev` tem limite de acessos. Fonte:
   https://developers.cloudflare.com/r2/buckets/public-buckets/

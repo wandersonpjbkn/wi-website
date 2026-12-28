@@ -189,6 +189,8 @@ test('uma página que quebra explica em português e tem saída', async ({ page 
   await page.getByRole('navigation').getByRole('link', { name: 'Projetos' }).click()
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página quebrou.')
+  await expect(page).toHaveTitle('Esta página quebrou · wi studio')
+  await expect(page.getByRole('main')).toBeFocused()
   await expect(page.getByRole('navigation')).toBeVisible()
   await page.getByRole('link', { name: 'Voltar ao início' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Desenvolvo interfaces/)
@@ -220,12 +222,20 @@ for (const width of [320, 360, 390, 430]) {
   })
 }
 
+test('em navegador sem popover, o aviso do e-mail fica escondido', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const notice = page.locator('#email-popover')
+  await notice.evaluate(element => element.removeAttribute('popover'))
+
+  await expect(notice).toBeHidden()
+})
+
 test('a seção de contato oferece o e-mail ou uma conversa', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/', { waitUntil: 'networkidle' })
   const contact = page.locator('main section').last()
 
-  await expect(contact.getByRole('link')).toHaveText(['Encaminhe no meu e-mail', 'Conversar no WhatsApp', 'LinkedIn'])
+  await expect(contact.getByRole('link')).toHaveText(['Envie para o meu e-mail', 'Conversar no WhatsApp', 'LinkedIn'])
   await expect(contact.getByRole('link').first()).toHaveAttribute('href', 'mailto:contato@example.com')
   await expect(contact.getByRole('link').first()).toHaveCSS('text-decoration-style', 'dashed')
   await expect(contact.getByText('ou', { exact: true })).toBeVisible()

@@ -92,8 +92,7 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
         </Link>
       ) : (
         <Link
-          className={styles.next}
-          style={{ background: 'var(--yellow)' }}
+          className={`${styles.next} ${styles.about}`}
           to="/sobre"
         >
           <strong>Mais sobre mim</strong>

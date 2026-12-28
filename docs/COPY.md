@@ -111,7 +111,7 @@ aparelho.
 >
 > Me conte o que é e em que ponto está.
 >
-> [Encaminhe no meu e-mail], com um ícone que copia o endereço
+> [Envie para o meu e-mail], com um ícone que copia o endereço
 >
 > OU
 >

@@ -10,7 +10,7 @@ export const ContactSection = () => (
     <h2>Tem um projeto?</h2>
     <p>Me conte o que é e em que ponto está.</p>
     <div className={styles.email}>
-      <a href={`mailto:${contact.email}`}>Encaminhe no meu e-mail</a>
+      <a href={`mailto:${contact.email}`}>Envie para o meu e-mail</a>
       <CopyEmailIconButton />
     </div>
     <div className={styles.divider}>ou</div>
