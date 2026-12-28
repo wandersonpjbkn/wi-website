@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
@@ -25,14 +25,14 @@ describe('projects', () => {
     expect(Object.keys(caseStudies).sort()).toEqual(projects.map(({ slug }) => slug).sort())
   })
 
-  it('toda imagem existe em public/', () => {
+  it('toda imagem de projeto vem da CDN', () => {
     const decisions = Object.values(caseStudies).flatMap(study => study?.decisions ?? [])
     const images = [
       ...projects.flatMap(({ cover }) => cover.images),
       ...decisions.flatMap(({ visual }) => (visual.kind === 'words' ? [] : visual.image)),
     ]
 
-    expect(images.filter(({ src }) => !existsSync(`public${src}`))).toEqual([])
+    expect(images.filter(({ src }) => !/^https:\/\/cdn\.example\.com\/projects\/[a-z-]+\.webp$/.test(src))).toEqual([])
   })
 
   it('endereço desconhecido não encontra projeto', () => {

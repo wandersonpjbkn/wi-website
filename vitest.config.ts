@@ -10,6 +10,10 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.spec.{ts,tsx}'],
     setupFiles: ['./vitest.setup.ts'],
-    env: { VITE_BASE_EMAIL: 'contato@example.com', VITE_SITE_URL: 'https://example.com' },
+    env: {
+      VITE_BASE_EMAIL: 'contato@example.com',
+      VITE_SITE_URL: 'https://example.com',
+      VITE_CDN_URL: 'https://cdn.example.com',
+    },
   },
 })

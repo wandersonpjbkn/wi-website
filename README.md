@@ -13,8 +13,9 @@ cp .env.example .env
 yarn dev
 ```
 
-O e-mail de contato vem de `VITE_BASE_EMAIL`, e o endereço das fotos do Sobre, de
-`VITE_CDN_URL`, os dois no `.env`. Sem um deles, o build para.
+O e-mail de contato vem de `VITE_BASE_EMAIL`, e o endereço das imagens, de
+`VITE_CDN_URL`, os dois no `.env`. Sem um deles, o build para. As imagens ficam fora do
+repositório: ver [Publicação](docs/DEPLOY.md).
 
 ## Comandos
 
@@ -23,7 +24,8 @@ O e-mail de contato vem de `VITE_BASE_EMAIL`, e o endereço das fotos do Sobre, 
 | `yarn dev` | Abre o site em desenvolvimento |
 | `yarn build` | Gera as páginas em `build/client` |
 | `yarn preview` | Serve o que o build gerou |
-| `yarn images` | Refaz as imagens de compartilhamento e o ícone do iPhone. Rode ao mudar nome ou capa de projeto |
+| `yarn images` | Refaz o ícone do iPhone e as imagens de compartilhamento, em `r2/share`, para enviar ao R2. Rode ao mudar nome ou capa de projeto |
+| `yarn images:check` | Depois do build, confere se cada imagem do site existe no R2 |
 | `yarn test` | Testes de unidade |
 | `yarn test:e2e` | Testes no navegador, em desktop e celular |
 | `yarn ts` · `yarn lint` · `yarn format` | Tipos, lint e formatação |

@@ -14,6 +14,13 @@ describe('pageMeta', () => {
     })
   })
 
+  it('a imagem de compartilhamento vem da CDN', () => {
+    expect(pageMeta({ title: 'Sobre', description: 'Descrição', path: '/sobre', image: 'home' })).toContainEqual({
+      property: 'og:image',
+      content: 'https://cdn.example.com/share/home.jpg',
+    })
+  })
+
   it('o endereço canônico não termina em barra', () => {
     expect(canonical('/sobre/')).toHaveProperty('href', 'https://example.com/sobre')
     expect(canonical('/')).toHaveProperty('href', 'https://example.com')

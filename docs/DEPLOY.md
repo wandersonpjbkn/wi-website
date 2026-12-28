@@ -25,8 +25,10 @@ criar o serviço pelo painel.
 - **O `404.html` também nasce no build**, como cópia da página genérica do React
   Router. Cada endereço válido tem HTML próprio, então ela só aparece no que não existe.
 - **Cache longo só em `/assets`**, porque o nome desses arquivos muda com o conteúdo.
-- **As fotos do Sobre ficam em um R2 da Cloudflare**, na pasta `sections/`, e o build
-  completa o endereço com `VITE_CDN_URL`, sem barra no fim. Em
+- **As imagens ficam em um R2 da Cloudflare**, fora do repositório: `sections/` (fotos do
+  Sobre), `projects/` (telas dos casos) e `share/` (imagens de compartilhamento). O build
+  completa o endereço com `VITE_CDN_URL`, sem barra no fim. Imagem nova vai para o R2 antes
+  da publicação; `yarn build` e `yarn images:check` apontam a que faltar. Em
   desenvolvimento, o endereço é o `r2.dev`; em produção, `https://cdn.wistudio.com.br`,
   porque o `r2.dev` tem limite de acessos. Fonte:
   https://developers.cloudflare.com/r2/buckets/public-buckets/

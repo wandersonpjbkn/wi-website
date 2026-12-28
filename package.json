@@ -8,6 +8,7 @@
     "build": "react-router build",
     "preview": "node scripts/preview.mjs",
     "images": "node scripts/share-images.mjs",
+    "images:check": "node scripts/check-images.mjs",
     "ts": "react-router typegen && tsc",
     "lint": "eslint .",
     "format": "prettier --write .",

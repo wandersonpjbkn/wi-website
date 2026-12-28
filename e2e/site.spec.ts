@@ -24,7 +24,7 @@ for (const path of PAGES) {
   })
 }
 
-test('toda página do sitemap existe e tem imagem de compartilhamento', async ({ page, request }) => {
+test('toda página do sitemap existe e aponta a imagem de compartilhamento na CDN', async ({ page, request }) => {
   const xml = await (await request.get('/sitemap.xml')).text()
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url!).pathname)
   expect(paths.sort()).toEqual([...PAGES].sort())
@@ -32,7 +32,9 @@ test('toda página do sitemap existe e tem imagem de compartilhamento', async ({
   for (const path of paths) {
     await page.goto(path)
     const image = await page.locator('meta[property="og:image"]').getAttribute('content')
-    expect((await request.get(new URL(image!).pathname)).headers()['content-type']).toBe('image/jpeg')
+    expect(image).toBe(
+      `https://cdn.example.com/share/${path.startsWith('/projetos/') ? path.split('/')[2] : 'home'}.jpg`
+    )
   }
 })
 
