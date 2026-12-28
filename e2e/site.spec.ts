@@ -51,6 +51,15 @@ test('o caso leva ao projeto no ar', async ({ page }) => {
   expect(await link.evaluate(element => element.clientHeight)).toBeGreaterThanOrEqual(44)
 })
 
+test('os casos seguem em ordem e o último leva ao Sobre', async ({ page }) => {
+  await page.goto('/projetos/ecos-literarios', { waitUntil: 'networkidle' })
+  await page.getByRole('link', { name: 'Próximo projeto Purple Comunicação' }).click()
+  await page.getByRole('link', { name: 'Próximo projeto Storylic' }).click()
+  await page.getByRole('link', { name: 'Mais sobre mim' }).click()
+
+  await expect(page).toHaveURL('/sobre')
+})
+
 test('o link do Ecos pede aos buscadores para não seguir', async ({ page }) => {
   await page.goto('/projetos/ecos-literarios')
 

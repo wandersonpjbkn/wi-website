@@ -39,8 +39,8 @@ describe('projects', () => {
     expect(findProject('nao-existe')).toBeUndefined()
   })
 
-  it('depois do último projeto vem o primeiro', () => {
-    expect(nextProject('ecos-literarios').slug).toBe('purple')
-    expect(nextProject('storylic').slug).toBe('ecos-literarios')
+  it('depois do último projeto não há próximo', () => {
+    expect(nextProject('ecos-literarios')?.slug).toBe('purple')
+    expect(nextProject('storylic')).toBeUndefined()
   })
 })

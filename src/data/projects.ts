@@ -58,5 +58,5 @@ export const findProject = (slug?: string) => projects.find(project => project.s
 
 export const nextProject = (slug: string) => {
   const index = projects.findIndex(project => project.slug === slug)
-  return projects[(index + 1) % projects.length]!
+  return projects[index + 1]
 }

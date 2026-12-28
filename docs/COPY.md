@@ -89,7 +89,8 @@ que vem de variável de ambiente e não é escrito no repositório.
 > ficou sem final. Agora o jogo espera quem cai.
 > Vue 3 · Socket.io
 
-O card inteiro é um link. O link para o produto no ar usa só o
+O card inteiro é um link. No fim de cada caso, **Próximo projeto** leva ao seguinte, e
+o último leva ao Sobre, com **Mais sobre mim**. O link para o produto no ar usa só o
 nome do projeto, com o ícone de link externo. A capa mostra uma tela do produto, sem moldura de
 aparelho.
 

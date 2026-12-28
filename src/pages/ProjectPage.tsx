@@ -81,14 +81,24 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
 
       {study && <CaseStudySections study={study} />}
 
-      <Link
-        className={styles.next}
-        style={{ background: `var(--${next.tone})` }}
-        to={`/projetos/${next.slug}`}
-      >
-        <span>Próximo projeto</span>
-        <strong>{next.name}</strong>
-      </Link>
+      {next ? (
+        <Link
+          className={styles.next}
+          style={{ background: `var(--${next.tone})` }}
+          to={`/projetos/${next.slug}`}
+        >
+          <span>Próximo projeto</span>
+          <strong>{next.name}</strong>
+        </Link>
+      ) : (
+        <Link
+          className={styles.next}
+          style={{ background: 'var(--yellow)' }}
+          to="/sobre"
+        >
+          <strong>Mais sobre mim</strong>
+        </Link>
+      )}
     </div>
   )
 }
