@@ -1,4 +1,8 @@
+import { Link } from 'react-router'
+
 import { contact } from '@/data/contact'
+import { reopenNotice } from '@/utils/consent'
+import { gtmId } from '@/utils/tagManager'
 
 import styles from './AppFooter.module.scss'
 
@@ -17,6 +21,19 @@ export const AppFooter = () => (
         <li>
           <a href={contact.github}>GitHub</a>
         </li>
+        <li>
+          <Link to="/privacidade">Privacidade</Link>
+        </li>
+        {gtmId && (
+          <li>
+            <button
+              type="button"
+              onClick={reopenNotice}
+            >
+              Preferências de cookies
+            </button>
+          </li>
+        )}
         <li>Feito em React.</li>
       </ul>
     </div>

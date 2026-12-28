@@ -1,6 +1,7 @@
 import { ButtonLink } from '@/components/ui/Button'
 import { CopyEmailIconButton } from '@/components/ui/CopyEmailIconButton'
 import { contact } from '@/data/contact'
+import { trackWhatsappClick } from '@/utils/tagManager'
 import { whatsappUrl } from '@/utils/whatsappUrl'
 
 import styles from './ContactSection.module.scss'
@@ -15,7 +16,12 @@ export const ContactSection = () => (
     </div>
     <div className={styles.divider}>ou</div>
     <div className={styles.actions}>
-      <ButtonLink to={whatsappUrl(contact.phone)}>Conversar no WhatsApp</ButtonLink>
+      <ButtonLink
+        to={whatsappUrl(contact.phone)}
+        onClick={() => trackWhatsappClick('contact')}
+      >
+        Conversar no WhatsApp
+      </ButtonLink>
       <ButtonLink
         variant="secondary"
         to={contact.linkedin}

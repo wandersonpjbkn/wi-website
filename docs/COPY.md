@@ -16,7 +16,8 @@ O site lê o código, não este doc. Para mudar uma frase, edite o arquivo:
 | Projetos: nome, resumo, botão e aviso | `src/data/projects.ts` |
 | Casos: problema, decisões, resultado e autoria | `src/data/caseStudies.ts` |
 | Contato | `src/components/sections/ContactSection.tsx` |
-| Menu e rodapé | `src/components/layout/` |
+| Menu, rodapé e aviso de cookies | `src/components/layout/` |
+| Privacidade | `src/pages/PrivacyPage.tsx` |
 | Página não encontrada | `src/pages/NotFoundPage.tsx` |
 
 Título e descrição que aparecem na busca ficam em `meta`, no topo de cada página.
@@ -51,7 +52,16 @@ um ícone ao lado do endereço. Os dois mostram um sinal de confirmação ao cop
 
 > wi studio · web idea studio
 > CNPJ 44.669.574/0001-22 · Santa Bárbara d'Oeste, SP
-> LinkedIn · GitHub · Feito em React
+> LinkedIn · GitHub · Privacidade · Preferências de cookies · Feito em React
+
+**Aviso de cookies**
+
+> Posso usar cookies de análise? Eles me mostram como o site é usado, e ele funciona
+> igual sem eles. [Saiba mais]
+>
+> [Recusar] [Aceitar]
+
+Os dois botões têm o mesmo peso. "Preferências de cookies" abre o aviso de novo.
 
 **Página não encontrada**
 
@@ -188,3 +198,4 @@ Aqui a profissão aparece por extenso, porque é o que alguém digita.
 | --- | --- | --- |
 | Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. |
 | Sobre | Sobre · wi studio | Quem é Wanderson P Jesus, como trabalha e por onde passou desde 2015. |
+| Privacidade | Privacidade · wi studio | O que este site registra, por quanto tempo e como mudar a sua escolha sobre cookies. |

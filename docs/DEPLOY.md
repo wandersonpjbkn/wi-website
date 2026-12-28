@@ -9,7 +9,8 @@ criar o serviço pelo painel.
 1. **New > Static Site**, com o repositório `wi-website`.
 2. **Build Command:** `yarn install --frozen-lockfile && yarn build && yarn images:check`. **Publish Directory:** `build/client`.
 3. **Variáveis:** `VITE_BASE_EMAIL`, `VITE_BASE_PHONE` e `VITE_CDN_URL=https://cdn.wistudio.com.br` (sem uma
-   delas o build para) e `VITE_SITE_URL=https://wistudio.com.br`.
+   delas o build para), `VITE_SITE_URL=https://wistudio.com.br` e `VITE_GTM_ID` (sem ela, o site sai
+   sem medição e sem aviso de cookies).
 4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.
 5. **Custom Domains:** `wistudio.com.br`, e criar no DNS os registros que o Render pedir.
 
@@ -33,6 +34,22 @@ criar o serviço pelo painel.
   desenvolvimento, o endereço é o `r2.dev`; em produção, `https://cdn.wistudio.com.br`,
   porque o `r2.dev` tem limite de acessos. Fonte:
   https://developers.cloudflare.com/r2/buckets/public-buckets/
+
+## Medição e consentimento
+
+- **O Google Tag Manager só carrega depois do aceite.** Antes disso, nada é pedido ao Google.
+  É o modo básico do Consent Mode. Fonte:
+  https://developers.google.com/tag-platform/security/concepts/consent-mode
+- **O aceite vale só para análise.** Os três sinais de anúncio vão sempre negados, então tag
+  de anúncio no contêiner exige mudar o aviso, a página de privacidade e `src/utils/tagManager.ts`.
+- **Recusar depois de aceitar** apaga os cookies `_ga` e recarrega a página sem o contêiner, em todas as abas abertas.
+- **Recusar e Aceitar têm o mesmo peso**, como pede o guia de cookies da ANPD (outubro de 2022).
+- **Quais tags existem** se decide no painel do GTM. O site envia o evento `whatsapp_click`, com os
+  mesmos campos da Purple (`target`, `action` e `target-properties`). As páginas trocam sem recarregar,
+  e contar cada uma pede a medição otimizada do GA4 ou o acionador de mudança no histórico.
+- **Trocar a ferramenta de análise** pede revisar a página de privacidade: o prazo de dois anos
+  é o padrão dos cookies do Google Analytics 4. Fonte:
+  https://support.google.com/analytics/answer/11397207
 
 ## Conferir depois de publicar
 

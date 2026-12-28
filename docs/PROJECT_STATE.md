@@ -10,7 +10,8 @@
 - **Stack:** React 19, React Router 8 com páginas geradas no build, TypeScript,
   Vite 8 e SCSS Modules. Sem estado global até existir estado que justifique.
 - **Título da Home:** "Desenvolvo interfaces de produto, do diagnóstico ao código."
-- **Páginas:** Home, caso (`/projetos/:slug`) e Sobre.
+- **Páginas:** Home, caso (`/projetos/:slug`), Sobre e Privacidade.
+- **Medição:** Google Tag Manager, só depois do aceite. Ver [`DEPLOY`](DEPLOY.md).
 - **React** é requisito do projeto. O site da Purple, em Vue, é referência de
   estrutura; nada de código, conteúdo ou identidade é herdado dele.
 - **Contato por variável de ambiente:** o e-mail e o número do WhatsApp entram no

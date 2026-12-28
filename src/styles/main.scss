@@ -8,6 +8,7 @@
 
 body {
   margin: 0;
+  padding-bottom: var(--notice-height, 0);
   background: var(--paper);
   color: var(--ink);
   font: var(--text-base) / 1.55 var(--font);

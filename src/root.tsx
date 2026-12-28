@@ -3,6 +3,7 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
 
 import { AppFooter } from '@/components/layout/AppFooter'
 import { AppHeader } from '@/components/layout/AppHeader'
+import { CookieConsent } from '@/components/layout/CookieConsent'
 import { ContactSection } from '@/components/sections/ContactSection'
 import { EmailPopover } from '@/components/ui/EmailPopover'
 import { useFocusOnNavigation } from '@/hooks/useFocusOnNavigation'
@@ -53,6 +54,7 @@ const Shell = ({ children }: { children: ReactNode }) => {
       >
         Pular para o conteúdo
       </a>
+      <CookieConsent />
       <AppHeader />
       <main
         id="conteudo"
