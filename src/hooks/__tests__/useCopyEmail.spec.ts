@@ -25,6 +25,20 @@ describe('useCopyEmail', () => {
     expect(result.current.status).toBe('idle')
   })
 
+  it('copiar de novo renova o tempo do aviso', async () => {
+    mockClipboard(() => Promise.resolve())
+    const { result } = renderHook(() => useCopyEmail())
+
+    await act(() => result.current.copy())
+    act(() => void vi.advanceTimersByTime(2000))
+    await act(() => result.current.copy())
+    act(() => void vi.advanceTimersByTime(2000))
+    expect(result.current.status).toBe('copied')
+
+    act(() => void vi.advanceTimersByTime(500))
+    expect(result.current.status).toBe('idle')
+  })
+
   it('avisa quando o navegador não deixa copiar', async () => {
     mockClipboard(() => Promise.reject(new Error('denied')))
     const { result } = renderHook(() => useCopyEmail())

@@ -7,22 +7,22 @@ export type CopyStatus = 'idle' | 'copied' | 'failed'
 const RESET_AFTER = 2500
 
 export const useCopyEmail = () => {
-  const [status, setStatus] = useState<CopyStatus>('idle')
+  const [result, setResult] = useState<{ status: CopyStatus }>({ status: 'idle' })
 
   useEffect(() => {
-    if (status === 'idle') return
-    const timer = setTimeout(() => setStatus('idle'), RESET_AFTER)
+    if (result.status === 'idle') return
+    const timer = setTimeout(() => setResult({ status: 'idle' }), RESET_AFTER)
     return () => clearTimeout(timer)
-  }, [status])
+  }, [result])
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(contact.email)
-      setStatus('copied')
+      setResult({ status: 'copied' })
     } catch {
-      setStatus('failed')
+      setResult({ status: 'failed' })
     }
   }
 
-  return { status, copy }
+  return { status: result.status, copy }
 }

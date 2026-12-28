@@ -84,8 +84,8 @@ status.value = 'sending'
 ```
 
 ```ts
-const [status, setStatus] = useState<CopyStatus>('idle')
-setStatus('copied')
+const [result, setResult] = useState<{ status: CopyStatus }>({ status: 'idle' })
+setResult({ status: 'copied' })
 ```
 
 A ideia é a mesma: uma função `use…` que guarda estado e devolve o que a tela usa.
@@ -98,11 +98,14 @@ O mesmo arquivo mostra o `useEffect`, que volta o botão ao normal depois de 2,5
 
 ```ts
 useEffect(() => {
-  if (status === 'idle') return
-  const timer = setTimeout(() => setStatus('idle'), RESET_AFTER)
+  if (result.status === 'idle') return
+  const timer = setTimeout(() => setResult({ status: 'idle' }), RESET_AFTER)
   return () => clearTimeout(timer)
-}, [status])
+}, [result])
 ```
+
+O estado é um objeto, e não só o texto, porque o React ignora um valor igual ao
+anterior. Um objeto novo a cada cópia faz o tempo recomeçar no segundo clique.
 
 A lista no fim diz quando repetir, e a função devolvida limpa a anterior. Parece um
 `watch`, mas serve para outra coisa: **sincronizar com algo de fora do React**, como
