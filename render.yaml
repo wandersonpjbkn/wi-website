@@ -11,12 +11,17 @@ services:
         sync: false
       - key: VITE_CDN_URL
         sync: false
+      - key: VITE_GTM_ID
+        sync: false
       - key: VITE_SITE_URL
         value: https://wistudio.com.br
     routes:
       - type: rewrite
         source: /sobre
         destination: /sobre/index.html
+      - type: rewrite
+        source: /privacidade
+        destination: /privacidade/index.html
       - type: rewrite
         source: /projetos/ecos-literarios
         destination: /projetos/ecos-literarios/index.html

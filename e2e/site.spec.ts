@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
-const PAGES = ['/', '/sobre', '/projetos/ecos-literarios', '/projetos/purple', '/projetos/storylic']
+const PAGES = ['/', '/sobre', '/privacidade', '/projetos/ecos-literarios', '/projetos/purple', '/projetos/storylic']
 
 test.beforeEach(({ page }) =>
   page.route('https://cdn.example.com/**', route =>

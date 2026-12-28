@@ -47,7 +47,7 @@ O site não explica o nome.
 
 - **Lista de serviços e códigos CNAE:** descrevem enquadramento, não valor.
 - **Barras ou notas de habilidade:** não têm unidade de medida.
-- **Blog, formulário e aviso de cookies:** nenhum responde às quatro perguntas.
+- **Blog e formulário:** nenhum responde às quatro perguntas.
 - **Preço.**
 - **Endereço.** O contato é por WhatsApp, LinkedIn e e-mail, e o número não aparece
   escrito na tela.

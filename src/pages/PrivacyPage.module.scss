@@ -1,0 +1,18 @@
+.privacy {
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+
+  h2 {
+    margin-top: 3rem;
+    font-size: var(--title-sm);
+  }
+
+  p {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+  }
+
+  h1 + p {
+    margin-top: 1.75rem;
+    font-size: var(--text-lg);
+  }
+}
