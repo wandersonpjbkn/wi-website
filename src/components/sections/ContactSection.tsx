@@ -6,7 +6,7 @@ import styles from './ContactSection.module.scss'
 
 export const ContactSection = () => (
   <section className={`container ${styles.contact}`}>
-    <h2>Tem algo em construção?</h2>
+    <h2>Tem um projeto?</h2>
     <p>Me conte o que é e em que ponto está.</p>
     <a
       className={styles.email}

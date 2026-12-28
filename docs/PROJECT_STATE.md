@@ -3,7 +3,7 @@
 ## Decidido
 
 - **Nome e domínio:** wi studio, em wistudio.com.br.
-- **Público:** quem contrata front-end para produto.
+- **Público:** quem contrata e clientes de projeto. Ver [`POSITIONING`](POSITIONING.md).
 - **Casos:** Ecos Literários, Purple Comunicação e Storylic. A Gears saiu
   porque a empresa trocou o site, e a versão do autor não está mais no ar.
 - **Direção visual:** Vitrine, a B das três testadas. Ver [`DESIGN`](DESIGN.md).
@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | 1 | Definição: posicionamento, casos e textos | Em revisão |
 | 2 | Visual: três direções navegáveis (Leitura, Vitrine e Estados) | Feita |
-| 3 | Base em React e guia de Vue para React | Feita |
+| 3 | Base em React | Feita |
 | 4 | Páginas de caso, acessibilidade, SEO e publicação | Em andamento |
 
 As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
@@ -35,9 +35,6 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
-- **Textos:** o autor vai revisar todos de uma vez, incluindo "Não leio mentes"
-  (Home), que soa grosseiro para quem não sabe da formação em Psicologia. Onde cada
-  texto mora: [`COPY`](COPY.md).
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
 - **Fatos de cada caso:** ver "Falta" em [`CASES`](CASES.md).

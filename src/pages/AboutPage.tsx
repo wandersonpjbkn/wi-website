@@ -26,12 +26,12 @@ const AboutPage = () => (
         alt={portrait.alt}
       />
       <p>
-        Mais de uma vez fui o único front-end do time, sem designer por perto. Nessa hora alguém precisa decidir o que a
-        tela mostra quando não há nada para mostrar. Fui essa pessoa tantas vezes que peguei gosto.
+        Mais de uma vez fui o único front-end do time, sem designer por perto. Nessas horas alguém precisa decidir o que
+        a tela mostra quando não há nada para mostrar. Fui essa pessoa tantas vezes que peguei gosto.
       </p>
       <p>
-        No meio do caminho me formei em Psicologia e fiz um MBA em UX Research. As duas me deixaram mais desconfiado de
-        respostas rápidas, principalmente das minhas.
+        No meio do caminho me formei em Psicologia e fiz um MBA em UX Research. As duas formações me deixaram mais
+        desconfiado de respostas rápidas, principalmente das minhas.
       </p>
       <p>
         Sigo estudando o que há de novo em design e tecnologia no Nielsen Norman Group, no daily.dev e em outros canais.

@@ -2,11 +2,11 @@
 
 ## Para quem
 
-**Quem contrata front-end para produto:** recrutamento, liderança técnica e
-liderança de produto, para vaga ou contrato.
+**Quem contrata e quem quer um projeto.** O site vai tanto para vagas quanto para
+clientes, e nenhum dos dois define sozinho o texto.
 
-Um cliente de projeto também pode chegar ao site, mas não define a hierarquia.
-Quando os dois públicos pedirem coisas diferentes, vale o primeiro.
+É um portfólio, e precisa provar várias competências: desenvolvimento front-end,
+produto e negócio, UX/UI, UX Writing e design.
 
 O site precisa responder, nesta ordem:
 
@@ -29,8 +29,8 @@ O site precisa responder, nesta ordem:
 
 ## React
 
-O site é feito em React e o texto não comenta isso como marco. Um link no rodapé
-leva ao código, para quem quiser avaliar. Nenhum texto afirma senioridade em
+O site é feito em React e o texto não comenta isso como marco. O GitHub, no
+rodapé, leva ao código, para quem quiser avaliar. Nenhum texto afirma senioridade em
 React.
 
 ## Nome

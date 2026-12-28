@@ -54,7 +54,7 @@ que vem de variável de ambiente e não é escrito no repositório.
 
 > **Esta página não existe.**
 > O endereço pode ter mudado ou vindo incompleto.
-> [Ver os projetos]
+> [Ver projetos]
 
 ---
 
@@ -81,7 +81,7 @@ que vem de variável de ambiente e não é escrito no repositório.
 >
 > **Purple Comunicação**
 > O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem
-> esperar por um deploy, nem por mim.
+> esperar por uma nova versão do site, nem por mim.
 > Vue 3 · Cloudflare Workers
 >
 > **Storylic**
@@ -96,16 +96,15 @@ aparelho.
 
 ### Sobre, em resumo
 
-> ## Não leio mentes
+> ## A pessoa detrás das telas
 >
-> Sou formado em Psicologia, e a pergunta sempre aparece. Como não leio, prefiro
-> perguntar antes de desenhar.
+> De formação em tech e psicologia a corridas, estudos e origamis.
 >
 > [Mais sobre mim]
 
 ### Contato
 
-> ## Tem algo em construção?
+> ## Tem um projeto?
 >
 > Me conte o que é e em que ponto está.
 >
@@ -120,12 +119,12 @@ aparelho.
 > Comecei em 2015, cuidando de sites, hospedagens e do que mais aparecesse. De lá
 > para cá passei por lojas virtuais, uma plataforma de vídeo e uma fintech.
 >
-> Mais de uma vez fui o único front-end do time, sem designer por perto. Nessa
-> hora alguém precisa decidir o que a tela mostra quando não há nada para
+> Mais de uma vez fui o único front-end do time, sem designer por perto. Nessas
+> horas alguém precisa decidir o que a tela mostra quando não há nada para
 > mostrar. Fui essa pessoa tantas vezes que peguei gosto.
 >
 > No meio do caminho me formei em Psicologia e fiz um MBA em UX Research. As duas
-> me deixaram mais desconfiado de respostas rápidas, principalmente das minhas.
+> formações me deixaram mais desconfiado de respostas rápidas, principalmente das minhas.
 >
 > Sigo estudando o que há de novo em design e tecnologia no Nielsen Norman Group,
 > no daily.dev e em outros canais.
@@ -152,8 +151,8 @@ aparelho.
 >
 > ## Fora da tela
 >
-> Corro, faço origamis, principalmente flores, me arrisco no patins, vou a shows e
-> museus e trabalho em eventos da região.
+> Corro, me arrisco nos patins, vou a shows e museus e trabalho em eventos da
+> região. Também faço origamis, principalmente de flores.
 >
 > ## De volta à tela
 >
@@ -173,9 +172,9 @@ currículo.
 
 ## Título e descrição para busca
 
-Aqui a profissão e a stack aparecem por extenso, porque é o que alguém digita.
+Aqui a profissão aparece por extenso, porque é o que alguém digita.
 
 | Página | Título | Descrição |
 | --- | --- | --- |
-| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue e React. |
+| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. |
 | Sobre | Sobre · wi studio | Quem é Wanderson P Jesus, como trabalha e por onde passou desde 2015. |

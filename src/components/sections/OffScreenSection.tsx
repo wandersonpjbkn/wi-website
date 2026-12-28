@@ -6,8 +6,8 @@ export const OffScreenSection = () => (
   <section className={`container ${styles.section}`}>
     <h2>Fora da tela</h2>
     <p>
-      Corro, faço origamis, principalmente flores, me arrisco no patins, vou a shows e museus e trabalho em eventos da
-      região.
+      Corro, me arrisco nos patins, vou a shows e museus e trabalho em eventos da região. Também faço origamis,
+      principalmente de flores.
     </p>
     <div className={styles.spread}>
       {offScreenPhotos.map(photo => (

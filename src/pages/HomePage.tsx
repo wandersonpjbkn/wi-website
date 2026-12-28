@@ -9,8 +9,7 @@ import styles from './HomePage.module.scss'
 export const meta = () =>
   pageMeta({
     title: 'Wanderson P Jesus, desenvolvedor front-end',
-    description:
-      'Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue e React.',
+    description: 'Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia.',
     path: '/',
     image: 'home',
   })
@@ -58,11 +57,9 @@ const HomePage = () => (
 
     <section className={`container ${styles.about}`}>
       <div className={styles.panel}>
-        <h2>Não leio mentes</h2>
+        <h2>A pessoa detrás das telas</h2>
         <div className={styles.row}>
-          <p>
-            Sou formado em Psicologia, e a pergunta sempre aparece. Como não leio, prefiro perguntar antes de desenhar.
-          </p>
+          <p>De formação em tech e psicologia a corridas, estudos e origamis.</p>
           <ButtonLink
             variant="secondary"
             to="/sobre"

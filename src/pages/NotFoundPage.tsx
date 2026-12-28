@@ -8,7 +8,7 @@ const NotFoundPage = () => (
     title="Esta página não existe."
     text="O endereço pode ter mudado ou vindo incompleto."
   >
-    <ButtonLink to="/#projetos">Ver os projetos</ButtonLink>
+    <ButtonLink to="/#projetos">Ver projetos</ButtonLink>
   </MessageSection>
 )
 

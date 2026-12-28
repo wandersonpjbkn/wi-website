@@ -22,7 +22,7 @@ export const projects: Project[] = [
     slug: 'purple',
     name: 'Purple Comunicação',
     summary:
-      'O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem esperar por um deploy, nem por mim.',
+      'O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem esperar por uma nova versão do site, nem por mim.',
     stack: ['Vue 3', 'Cloudflare Workers'],
     tone: 'lilac',
     link: { url: 'https://purplecomunicacao.com.br' },
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     tone: 'pink',
     link: {
       url: 'https://storylic.onrender.com',
-      note: 'O servidor é gratuito e pode levar cerca de um minuto para acordar.',
+      note: 'A primeira abertura pode levar cerca de um minuto.',
     },
     cover: {
       kind: 'phones',

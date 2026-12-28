@@ -34,4 +34,4 @@ Na primeira vez, os testes no navegador pedem `yarn playwright install chromium`
 
 ## Docs
 
-Decisões, textos e o guia de Vue para React ficam em [`docs/`](docs/README.md).
+Decisões e textos ficam em [`docs/`](docs/README.md).

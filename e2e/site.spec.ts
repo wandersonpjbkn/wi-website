@@ -46,7 +46,7 @@ test('o caso do Ecos conta problema, decisões e resultado', async ({ page }) =>
     'O que decidi',
     'O que mudou',
     'O que eu faria diferente',
-    'Tem algo em construção?',
+    'Tem um projeto?',
   ])
 })
 
@@ -76,7 +76,7 @@ test('o Sobre termina levando ao caso do Ecos', async ({ page }) => {
     'Por onde passei',
     'Fora da tela',
     'De volta à tela',
-    'Tem algo em construção?',
+    'Tem um projeto?',
   ])
   await page.getByRole('link', { name: 'Ver o caso do Ecos' }).click()
   await expect(page).toHaveURL('/projetos/ecos-literarios')
