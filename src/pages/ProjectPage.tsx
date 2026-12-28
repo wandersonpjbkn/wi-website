@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
 import { CaseStudySections } from '@/components/sections/CaseStudySections'
-import { ButtonLink } from '@/components/ui/Button'
+import { ExternalLink } from '@/components/ui/ExternalLink'
 import { caseStudies } from '@/data/caseStudies'
 import { findProject, nextProject } from '@/data/projects'
 import { pageMeta } from '@/utils/pageMeta'
@@ -58,12 +58,12 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
         </dl>
         {link && (
           <div className={styles.link}>
-            <ButtonLink
-              to={link.url}
+            <ExternalLink
+              href={link.url}
               rel={link.nofollow ? 'nofollow' : undefined}
             >
-              {link.label}
-            </ButtonLink>
+              {name}
+            </ExternalLink>
             {link.note && <p>{link.note}</p>}
           </div>
         )}

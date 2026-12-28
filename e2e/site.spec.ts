@@ -45,16 +45,16 @@ test('o caso do Ecos conta problema, decisões e resultado', async ({ page }) =>
 test('o caso leva ao projeto no ar', async ({ page }) => {
   await page.goto('/projetos/storylic')
 
-  await expect(page.getByRole('link', { name: 'Abrir o Storylic' })).toHaveAttribute(
-    'href',
-    'https://storylic.onrender.com'
-  )
+  const link = page.getByRole('main').getByRole('link', { name: 'Storylic', exact: true })
+  await expect(link).toHaveAttribute('href', 'https://storylic.onrender.com')
+  await expect(link).toHaveCSS('text-decoration-style', 'dashed')
+  expect(await link.evaluate(element => element.clientHeight)).toBeGreaterThanOrEqual(44)
 })
 
 test('o link do Ecos pede aos buscadores para não seguir', async ({ page }) => {
   await page.goto('/projetos/ecos-literarios')
 
-  await expect(page.getByRole('link', { name: 'Abrir o Ecos' })).toHaveAttribute('rel', 'nofollow')
+  await expect(page.getByRole('link', { name: 'Ecos Literários', exact: true })).toHaveAttribute('rel', 'nofollow')
 })
 
 test('o card inteiro leva ao caso, e o foco vai para a página nova', async ({ page }) => {

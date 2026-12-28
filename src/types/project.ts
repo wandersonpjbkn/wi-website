@@ -15,7 +15,6 @@ export interface ProjectCover {
 
 export interface ProjectLink {
   url: string
-  label: string
   note?: string
   nofollow?: boolean
 }
