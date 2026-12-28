@@ -1,15 +1,17 @@
-// Draws the images shown when a link is shared (1200x630) and the touch icon.
-// Run it after changing a project name or cover: `npm run images`.
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 
 import { chromium } from '@playwright/test'
-import { runnerImport } from 'vite'
+import { loadEnv, runnerImport } from 'vite'
+
+const OUTPUT = 'r2/share'
+
+process.env.VITE_CDN_URL = loadEnv('production', process.cwd()).VITE_CDN_URL
 
 const { projects } = (await runnerImport('./src/data/projects.ts')).module
 
 const dataUrl = (path, type) => `data:${type};base64,${readFileSync(path, 'base64')}`
 const font = dataUrl('node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2', 'font/woff2')
-const cover = ({ src }) => `<img src="${dataUrl(`public${src}`, 'image/webp')}">`
+const cover = ({ src }) => `<img src="${src}">`
 
 const page = (background, body) => `
   <style>
@@ -39,13 +41,18 @@ const covers = project =>
   `<div class="${project.cover.kind}">${project.cover.images.slice(0, 2).map(cover).join('')}</div>`
 const text = title => `<div class="text"><div class="brand">wi studio</div><h1>${title}</h1></div>`
 
+mkdirSync(OUTPUT, { recursive: true })
 const browser = await chromium.launch()
 const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } })
 
 const draw = async (name, html) => {
   await tab.setContent(html)
-  await tab.evaluate(() => document.fonts.ready)
-  await tab.screenshot({ path: `public/images/share/${name}.jpg`, quality: 86 })
+  const broken = await tab.evaluate(async () => {
+    await document.fonts.ready
+    return [...document.images].filter(image => !image.naturalWidth).map(image => image.src)
+  })
+  if (broken.length) throw new Error(`Missing images: ${broken.join(', ')}`)
+  await tab.screenshot({ path: `${OUTPUT}/${name}.jpg`, quality: 86 })
 }
 
 for (const project of projects) {
@@ -58,7 +65,6 @@ const tiles = projects.map(
 )
 await draw('home', page('var(--paper)', `${text('Wanderson<br>P Jesus')}<div class="tiles">${tiles.join('')}</div>`))
 
-// iOS rounds the corners itself, so the touch icon is a full square.
 const icon = readFileSync('public/favicon.svg', 'utf8').replace(/ rx="[^"]*"/, '')
 await tab.setViewportSize({ width: 180, height: 180 })
 await tab.setContent(`<style>body { margin: 0 } svg { display: block; width: 180px; height: 180px }</style>${icon}`)

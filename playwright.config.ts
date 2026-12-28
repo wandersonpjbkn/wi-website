@@ -11,9 +11,14 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    command: `npm run build && npm run preview`,
+    command: 'yarn build && yarn preview',
     url: `http://localhost:${PORT}`,
-    env: { VITE_BASE_EMAIL: 'contato@example.com', PORT: `${PORT}` },
+    env: {
+      VITE_BASE_EMAIL: 'contato@example.com',
+      VITE_BASE_PHONE: '+55 (11) 90000-0000',
+      VITE_CDN_URL: 'https://cdn.example.com',
+      PORT: `${PORT}`,
+    },
     timeout: 120_000,
   },
 })

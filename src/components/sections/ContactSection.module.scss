@@ -1,3 +1,5 @@
+@use '@/styles/links' as *;
+
 .contact {
   padding-block: var(--space-section);
   font-size: var(--text-lg);
@@ -9,9 +11,34 @@
 }
 
 .email {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
   margin-top: 0.5rem;
-  overflow-wrap: anywhere;
+
+  a {
+    @include dashed-link;
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 20rem;
+  margin: 1rem auto;
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    flex: 1;
+    height: 1px;
+    background: var(--mist-hover);
+    content: '';
+  }
 }
 
 .actions {
@@ -19,5 +46,4 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.625rem;
-  margin-top: 1.75rem;
 }

@@ -3,7 +3,7 @@
 ## Decidido
 
 - **Nome e domínio:** wi studio, em wistudio.com.br.
-- **Público:** quem contrata front-end para produto.
+- **Público:** quem contrata e clientes de projeto. Ver [`POSITIONING`](POSITIONING.md).
 - **Casos:** Ecos Literários, Purple Comunicação e Storylic. A Gears saiu
   porque a empresa trocou o site, e a versão do autor não está mais no ar.
 - **Direção visual:** Vitrine, a B das três testadas. Ver [`DESIGN`](DESIGN.md).
@@ -13,9 +13,9 @@
 - **Páginas:** Home, caso (`/projetos/:slug`) e Sobre.
 - **React** é requisito do projeto. O site da Purple, em Vue, é referência de
   estrutura; nada de código, conteúdo ou identidade é herdado dele.
-- **Contato por variável de ambiente:** o e-mail entra no build por
-  `VITE_BASE_EMAIL`, como na Purple, e o repositório leva só um `.env.example`
-  sem o valor. Isso o mantém fora do código, não do site: ele aparece na página.
+- **Contato por variável de ambiente:** o e-mail e o número do WhatsApp entram no
+  build por `VITE_BASE_EMAIL` e `VITE_BASE_PHONE`, como na Purple, e o repositório leva só um `.env.example`
+  sem os valores. Isso os mantém fora do código, não do site: os dois saem na página.
 - **Hospedagem:** Render, como site estático. Ver [`DEPLOY`](DEPLOY.md).
 - **Idioma:** conteúdo e docs em português; código, identificadores e commits em
   inglês.
@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | 1 | Definição: posicionamento, casos e textos | Em revisão |
 | 2 | Visual: três direções navegáveis (Leitura, Vitrine e Estados) | Feita |
-| 3 | Base em React e guia de Vue para React | Feita |
+| 3 | Base em React | Feita |
 | 4 | Páginas de caso, acessibilidade, SEO e publicação | Em andamento |
 
 As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
@@ -35,10 +35,6 @@ As fatias organizam o trabalho. A publicação acontece uma vez, no fim da 4.
 
 - **Versão pública do currículo:** o PDF não deve levar telefone.
 - **READMEs** de `ecos-literarios` e `storylic`, que ainda são o modelo do Vite.
-- **Textos:** o autor vai revisar todos de uma vez, incluindo "Não leio mentes"
-  (Home), que soa grosseiro para quem não sabe da formação em Psicologia. Onde cada
-  texto mora: [`COPY`](COPY.md).
 - **Botão do currículo:** está em [`COPY`](COPY.md) e entra no Sobre quando houver
   um PDF sem telefone.
-- **Licença:** o rodapé diz "código aberto", e o repositório ainda não tem licença.
 - **Fatos de cada caso:** ver "Falta" em [`CASES`](CASES.md).

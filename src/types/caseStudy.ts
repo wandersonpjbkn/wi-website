@@ -1,6 +1,5 @@
 import type { ProjectImage, ProjectTone } from './project'
 
-/** A phone or wide screen, or two names side by side: the one left out and the one chosen. */
 export type DecisionVisual =
   { kind: 'phone' | 'screen'; image: ProjectImage } | { kind: 'words'; discarded: string; chosen: string }
 

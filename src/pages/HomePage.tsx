@@ -9,13 +9,11 @@ import styles from './HomePage.module.scss'
 export const meta = () =>
   pageMeta({
     title: 'Wanderson P Jesus, desenvolvedor front-end',
-    description:
-      'Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue e React.',
+    description: 'Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia.',
     path: '/',
     image: 'home',
   })
 
-// Two cards share the first row and the third takes the next one.
 const sizes = ['wide', 'narrow', 'full'] as const
 
 const HomePage = () => (
@@ -37,6 +35,7 @@ const HomePage = () => (
     <section
       id="projetos"
       className="container"
+      tabIndex={-1}
       aria-labelledby="projetos-titulo"
     >
       <h2
@@ -58,11 +57,9 @@ const HomePage = () => (
 
     <section className={`container ${styles.about}`}>
       <div className={styles.panel}>
-        <h2>Não leio mentes</h2>
+        <h2>Por trás das telas</h2>
         <div className={styles.row}>
-          <p>
-            Sou formado em Psicologia, e a pergunta sempre aparece. Como não leio, prefiro perguntar antes de desenhar.
-          </p>
+          <p>De formação em tecnologia e psicologia a corridas, estudos sobre design e origamis.</p>
           <ButtonLink
             variant="secondary"
             to="/sobre"

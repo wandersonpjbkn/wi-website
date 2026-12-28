@@ -7,9 +7,9 @@ criar o serviço pelo painel.
 ## Criar pelo painel
 
 1. **New > Static Site**, com o repositório `wi-website`.
-2. **Build Command:** `npm ci && npm run build`. **Publish Directory:** `build/client`.
-3. **Variáveis:** `VITE_BASE_EMAIL` (sem ela o build para) e
-   `VITE_SITE_URL=https://wistudio.com.br`.
+2. **Build Command:** `yarn install --frozen-lockfile && yarn build && yarn images:check`. **Publish Directory:** `build/client`.
+3. **Variáveis:** `VITE_BASE_EMAIL`, `VITE_BASE_PHONE` e `VITE_CDN_URL=https://cdn.wistudio.com.br` (sem uma
+   delas o build para) e `VITE_SITE_URL=https://wistudio.com.br`.
 4. **Redirects/Rewrites** e **Headers:** copiar do `render.yaml`.
 5. **Custom Domains:** `wistudio.com.br`, e criar no DNS os registros que o Render pedir.
 
@@ -22,6 +22,17 @@ criar o serviço pelo painel.
 - **Uma regra por página.** O site da Purple registrou que o Render não abre
   `/pasta/index.html` sozinho. Caso novo pede regra nova, e um teste cobra isso.
 - **Sitemap e `robots.txt` nascem no build**, a partir das páginas que ele gerou.
+- **O `404.html` também nasce no build**, como cópia da página genérica do React
+  Router. Cada endereço válido tem HTML próprio, então ela só aparece no que não existe.
+- **Cache longo só em `/assets`**, porque o nome desses arquivos muda com o conteúdo.
+- **As imagens ficam em um R2 da Cloudflare**, fora do repositório: `sections/` (fotos do
+  Sobre), `projects/` (telas dos casos) e `share/` (imagens de compartilhamento). O build
+  completa o endereço com `VITE_CDN_URL`, sem barra no fim. Imagem nova vai para o R2 antes
+  da publicação; o `yarn images:check`, no fim do
+  build do Render, para a publicação se faltar alguma. Em
+  desenvolvimento, o endereço é o `r2.dev`; em produção, `https://cdn.wistudio.com.br`,
+  porque o `r2.dev` tem limite de acessos. Fonte:
+  https://developers.cloudflare.com/r2/buckets/public-buckets/
 
 ## Conferir depois de publicar
 

@@ -1,3 +1,5 @@
+@use '@/styles/breakpoints' as *;
+
 .page {
   padding-top: 0.5rem;
 }
@@ -49,6 +51,11 @@
   width: 100%;
   border-radius: var(--radius-image) var(--radius-image) 0 0;
   box-shadow: var(--shadow-screen);
+
+  @include narrow {
+    width: max(100%, 36rem);
+    max-width: none;
+  }
 }
 
 .phones {
@@ -64,12 +71,24 @@
     border-radius: clamp(0.75rem, 2vw, 1.25rem);
     box-shadow: var(--shadow-screen);
   }
+
+  @include narrow {
+    max-height: 20rem;
+
+    img {
+      flex: 1 0 12rem;
+    }
+  }
 }
 
 .note {
   margin-top: 0.75rem;
   color: var(--ink-soft);
   font-size: var(--text-sm);
+}
+
+.about {
+  background: var(--yellow);
 }
 
 .next {

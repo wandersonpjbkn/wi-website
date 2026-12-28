@@ -8,7 +8,7 @@ Três casos, nesta ordem. A ordem segue a força da prova, não a data.
 | 2 | Purple Comunicação | `/projetos/purple` | Você cuida do que vem depois do lançamento? |
 | 3 | Storylic | `/projetos/storylic` | E quando as coisas dão errado? |
 
-Este site não é um caso. Quem quiser avaliar o React chega ao código pelo rodapé.
+Este site não é um caso. Quem quiser avaliar o React chega ao código pelo GitHub, no rodapé.
 
 ## Estrutura da página
 
@@ -31,8 +31,9 @@ IA aparece uma vez só, no Sobre, e não se repete nos casos (decisão do autor)
 Catálogo de livros de um clube de leitura, nascido de uma conversa de WhatsApp.
 Vue 3, TypeScript, Express e MongoDB. Em desenvolvimento desde março de 2026.
 
-**Problema.** O acervo é irregular e quem usa não precisa ser nativo digital. O
-app tinha cinco superfícies de navegação, duas interfaces de filtro e dois
+**Problema.** O catálogo reúne os livros citados no grupo de WhatsApp, com mais
+controle e filtros do que uma planilha do Google daria (relato do autor). O acervo é
+irregular e quem usa não precisa ser nativo digital. A primeira versão tinha cinco superfícies de navegação, duas interfaces de filtro e dois
 destinos diferentes para o mesmo livro.
 
 **Decisões**
@@ -41,15 +42,17 @@ destinos diferentes para o mesmo livro.
    respondeu "mas eu não indiquei esse livro". O termo virou "mencionado por" no
    produto inteiro.
 2. **"Destaque do clube", não "Favorito".** "Favorito" lembraria a lista de
-   desejos de outros sites. O recurso serve para dizer ao clube que um livro foi
-   uma sensação de leitura.
+   desejos de outros sites. O recurso serve para destacar qual leitura foi
+   marcante para o clube como um todo. Hoje existe também um "Favorito", que é de
+   cada pessoa.
 3. **Falta de informação é conteúdo.** No levantamento, 18 de 87 livros não
    tinham capa e 23 não tinham número de páginas. Cada campo vazio ganhou um
    texto próprio, em vez de um espaço em branco.
 
 **Resultado.** Três destinos e três superfícies de navegação; uma tela de
 catálogo, com os filtros no endereço, no lugar de duas. Os endereços antigos, já
-enviados no grupo, levam ao filtro equivalente.
+enviados no grupo, levam ao filtro equivalente. Cada pessoa marca favoritos, o que
+quer ler e o que já leu, e o uso rende conquistas.
 
 **O que faria diferente.** Uma entrevista mais minuciosa: aplicativos que o clube
 já usa, problemas que enfrenta e o que espera de um app de leitura. Relato do autor.
@@ -85,12 +88,13 @@ Site institucional e blog de uma empresa de comunicação interna e marca
 empregadora. Vue 3, TypeScript, Vite, Cloudflare Workers e Render. No ar em
 purplecomunicacao.com.br.
 
-**Problema.** O site precisa ser encontrado em busca, dar uma boa prévia quando
-um post é compartilhado e receber conteúdo novo sem publicar o site de novo.
+**Problema.** A empresa não tinha site. O primeiro foi entregue de uma vez, e os
+ajustes vieram com o tempo: post compartilhado não gerava prévia, e o Google Search
+Console reclamava da indexação e do conteúdo. Relato do autor.
 
 **Decisões**
 
-1. **O post não depende do deploy.** Os textos ficam fora do site e são lidos na
+1. **Post novo não espera o site.** Os textos ficam fora do site e são lidos na
    hora. Post novo aparece sem reconstruir nada.
 2. **Quebrar com dignidade.** Um Worker prepara título e prévia de cada post para
    buscadores e redes. Se ele falhar, a página normal responde no lugar.
@@ -132,10 +136,12 @@ Jogo de contar histórias com cartas, em tempo real, jogado com o grupo no mesmo
 lugar e cada pessoa no próprio celular. Vue 3, TypeScript, Pinia e Socket.io. No ar em
 https://storylic.onrender.com, em servidor gratuito que demora a acordar.
 
-**Problema.** Na primeira partida com o grupo, a conexão caiu e o jogo não
-continuou: foi preciso parar e passar para outro jogo, que já estava preparado
-como reserva. O Wi-Fi do lugar oscila, as pessoas minimizam o app e, quando o
-jogador da vez caía, a sala inteira congelava.
+**Problema.** O jogo foi criado para um encontro do clube de leitura. Cada pessoa
+escolhe cartas contra o relógio e improvisa com elas um trecho da história, também com
+tempo contado. Na primeira partida, o Wi-Fi do lugar era fraco e o 4G oscilava: quem
+caía era praticamente expulso da rodada, e foi preciso passar para um jogo reserva.
+Faltavam também um aviso de "podemos começar" na sala e uma identidade mais clara para
+as cartas. Relato do autor.
 
 **Decisões**
 

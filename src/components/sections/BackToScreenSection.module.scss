@@ -1,0 +1,50 @@
+@use '@/styles/breakpoints' as *;
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-top: var(--space-section);
+
+  @include narrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  img {
+    width: 100%;
+    border-radius: var(--radius-image);
+    background: var(--mist);
+  }
+
+  p {
+    margin-top: 1.25rem;
+    font-size: var(--text-lg);
+  }
+
+  a {
+    margin-top: 1.75rem;
+  }
+}
+
+.talk {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+
+  p {
+    justify-self: start;
+    margin: 0;
+    padding: 0.875rem 1.25rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    background: var(--mist);
+    font-weight: 500;
+
+    + p {
+      justify-self: end;
+      border-radius: 1.25rem 1.25rem 0.25rem;
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+}

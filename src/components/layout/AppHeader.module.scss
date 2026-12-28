@@ -1,3 +1,5 @@
+@use '@/styles/breakpoints' as *;
+
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -5,6 +7,10 @@
   justify-content: space-between;
   gap: 0.25rem 1.25rem;
   padding-block: 1.125rem;
+
+  @include phone {
+    column-gap: 0;
+  }
 }
 
 .brand {
@@ -32,6 +38,11 @@
     font-weight: 500;
     text-decoration: none;
 
+    @include phone {
+      padding: 0 0.5rem;
+      font-size: var(--text-sm);
+    }
+
     &:hover,
     &[aria-current='page'] {
       background: var(--mist);
@@ -40,5 +51,11 @@
 
   button {
     margin-left: 0.5rem;
+
+    @include phone {
+      width: 2.75rem;
+      margin-left: 0;
+      padding: 0;
+    }
   }
 }

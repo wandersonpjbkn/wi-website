@@ -1,0 +1,20 @@
+@use '@/styles/links' as *;
+
+.link {
+  @include dashed-link;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: var(--text-lg);
+  font-weight: 600;
+
+  svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+  }
+}

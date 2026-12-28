@@ -1,7 +1,11 @@
 import type { ComponentProps } from 'react'
 
 import { Button } from '@/components/ui/Button'
+import { CopyEmailIcon } from '@/components/ui/CopyEmailIcon'
+import { CopyStatusMessage } from '@/components/ui/CopyStatusMessage'
 import { useCopyEmail, type CopyStatus } from '@/hooks/useCopyEmail'
+
+import styles from './CopyEmailButton.module.scss'
 
 const labels: Record<CopyStatus, string> = {
   idle: 'Copiar e-mail',
@@ -9,15 +13,11 @@ const labels: Record<CopyStatus, string> = {
   failed: 'Não copiou',
 }
 
-const announcements: Record<CopyStatus, string> = {
-  idle: '',
-  copied: 'E-mail copiado',
-  failed: 'Não foi possível copiar. O e-mail está escrito no fim da página.',
+interface CopyEmailButtonProps extends Pick<ComponentProps<typeof Button>, 'variant' | 'size'> {
+  iconOnPhone?: boolean
 }
 
-type CopyEmailButtonProps = Pick<ComponentProps<typeof Button>, 'variant' | 'size'>
-
-export const CopyEmailButton = (props: CopyEmailButtonProps) => {
+export const CopyEmailButton = ({ iconOnPhone = false, ...props }: CopyEmailButtonProps) => {
   const { status, copy } = useCopyEmail()
 
   return (
@@ -26,14 +26,22 @@ export const CopyEmailButton = (props: CopyEmailButtonProps) => {
         {...props}
         onClick={copy}
       >
-        {labels[status]}
+        {iconOnPhone && (
+          <span className={styles.icon}>
+            <CopyEmailIcon
+              status={status}
+              idle="mail"
+            />
+          </span>
+        )}
+        <span
+          className={iconOnPhone ? `${styles.label} ${styles.hiddenOnPhone}` : styles.label}
+          data-widest={labels.copied}
+        >
+          {labels[status]}
+        </span>
       </Button>
-      <span
-        role="status"
-        className="visually-hidden"
-      >
-        {announcements[status]}
-      </span>
+      <CopyStatusMessage status={status} />
     </>
   )
 }

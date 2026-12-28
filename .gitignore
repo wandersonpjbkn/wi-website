@@ -1,5 +1,6 @@
 node_modules
 build
+r2
 .react-router
 .env
 .env.*

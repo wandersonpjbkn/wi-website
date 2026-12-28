@@ -1,4 +1,3 @@
-// Serves the build the way Render does: an unknown address gets 404.html, with status 404.
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 

@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
 import { CaseStudySections } from '@/components/sections/CaseStudySections'
-import { ButtonLink } from '@/components/ui/Button'
+import { ExternalLink } from '@/components/ui/ExternalLink'
 import { caseStudies } from '@/data/caseStudies'
 import { findProject, nextProject } from '@/data/projects'
 import { pageMeta } from '@/utils/pageMeta'
@@ -58,12 +58,12 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
         </dl>
         {link && (
           <div className={styles.link}>
-            <ButtonLink
-              to={link.url}
+            <ExternalLink
+              href={link.url}
               rel={link.nofollow ? 'nofollow' : undefined}
             >
-              {link.label}
-            </ButtonLink>
+              {name}
+            </ExternalLink>
             {link.note && <p>{link.note}</p>}
           </div>
         )}
@@ -81,14 +81,23 @@ const ProjectPage = ({ params }: Route.ComponentProps) => {
 
       {study && <CaseStudySections study={study} />}
 
-      <Link
-        className={styles.next}
-        style={{ background: `var(--${next.tone})` }}
-        to={`/projetos/${next.slug}`}
-      >
-        <span>Próximo projeto</span>
-        <strong>{next.name}</strong>
-      </Link>
+      {next ? (
+        <Link
+          className={styles.next}
+          style={{ background: `var(--${next.tone})` }}
+          to={`/projetos/${next.slug}`}
+        >
+          <span>Próximo projeto</span>
+          <strong>{next.name}</strong>
+        </Link>
+      ) : (
+        <Link
+          className={`${styles.next} ${styles.about}`}
+          to="/sobre"
+        >
+          <strong>Mais sobre mim</strong>
+        </Link>
+      )}
     </div>
   )
 }

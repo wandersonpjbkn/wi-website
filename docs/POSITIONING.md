@@ -2,11 +2,11 @@
 
 ## Para quem
 
-**Quem contrata front-end para produto:** recrutamento, liderança técnica e
-liderança de produto, para vaga ou contrato.
+**Quem contrata e quem quer um projeto.** O site vai tanto para vagas quanto para
+clientes, e nenhum dos dois define sozinho o texto.
 
-Um cliente de projeto também pode chegar ao site, mas não define a hierarquia.
-Quando os dois públicos pedirem coisas diferentes, vale o primeiro.
+É um portfólio, e precisa provar várias competências: desenvolvimento front-end,
+produto e negócio, UX/UI, UX Writing e design.
 
 O site precisa responder, nesta ordem:
 
@@ -25,12 +25,12 @@ O site precisa responder, nesta ordem:
 | Entende de gente, não só de tela | Psicologia, MBA em UX Research e o vocabulário do Ecos |
 | Cuida do que acontece fora do caminho feliz | Queda de rede e retomada no Storylic |
 | Cuida do que vem depois do lançamento | Publicação e monitoramento na Purple |
-| Trabalha em React | O próprio site, com código aberto |
+| Trabalha em React | O próprio site |
 
 ## React
 
-O site é feito em React e o texto não comenta isso como marco. Um link no rodapé
-leva ao código, para quem quiser avaliar. Nenhum texto afirma senioridade em
+O site é feito em React e o texto não comenta isso como marco. O GitHub, no
+rodapé, leva ao código, para quem quiser avaliar. Nenhum texto afirma senioridade em
 React.
 
 ## Nome
@@ -49,5 +49,6 @@ O site não explica o nome.
 - **Barras ou notas de habilidade:** não têm unidade de medida.
 - **Blog, formulário e aviso de cookies:** nenhum responde às quatro perguntas.
 - **Preço.**
-- **Endereço e telefone:** o contato é por e-mail e LinkedIn.
+- **Endereço.** O contato é por WhatsApp, LinkedIn e e-mail, e o número não aparece
+  escrito na tela.
 - **Trabalho atual como caso:** aparece só na trajetória, com cargo e período.

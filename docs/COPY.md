@@ -40,21 +40,24 @@ Título e descrição que aparecem na busca ficam em `meta`, no topo de cada pá
 
 Depois do clique, o botão mostra **E-mail copiado** por alguns segundos, e a
 mudança é anunciada a leitores de tela. Se o navegador não deixar copiar, o
-botão mostra **Não copiou**, e o leitor de tela ouve onde o endereço está
-escrito. A seção de contato fecha todas as páginas e sempre mostra o endereço,
+botão mostra **Não copiou**, e o endereço aparece na base da tela, já em foco, com
+**Copie por aqui:** e **Fechar**. A seção de contato fecha todas as páginas, e o link dela abre o e-mail com o endereço,
 que vem de variável de ambiente e não é escrito no repositório.
+
+No celular, o botão do topo vira um ícone de e-mail, e na seção de contato quem copia é
+um ícone ao lado do endereço. Os dois mostram um sinal de confirmação ao copiar.
 
 **Rodapé**
 
 > wi studio · web idea studio
 > CNPJ 44.669.574/0001-22 · Santa Bárbara d'Oeste, SP
-> LinkedIn · GitHub · Feito em React, com código aberto
+> LinkedIn · GitHub · Feito em React
 
 **Página não encontrada**
 
 > **Esta página não existe.**
 > O endereço pode ter mudado ou vindo incompleto.
-> [Ver os projetos]
+> [Ver projetos]
 
 ---
 
@@ -81,7 +84,7 @@ que vem de variável de ambiente e não é escrito no repositório.
 >
 > **Purple Comunicação**
 > O site e o blog da empresa que ajudei a fundar. Post novo entra no ar sem
-> esperar por um deploy, nem por mim.
+> esperar por uma nova versão do site, nem por mim.
 > Vue 3 · Cloudflare Workers
 >
 > **Storylic**
@@ -89,25 +92,33 @@ que vem de variável de ambiente e não é escrito no repositório.
 > ficou sem final. Agora o jogo espera quem cai.
 > Vue 3 · Socket.io
 
-O card inteiro é um link. A capa mostra uma tela do produto, sem moldura de
+O card inteiro é um link. No fim de cada caso, **Próximo projeto** leva ao seguinte, e
+o último leva ao Sobre, com **Mais sobre mim**. O link para o produto no ar usa só o
+nome do projeto, com o ícone de link externo. A capa mostra uma tela do produto, sem moldura de
 aparelho.
 
 ### Sobre, em resumo
 
-> ## Não leio mentes
+> ## Por trás das telas
 >
-> Sou formado em Psicologia, e a pergunta sempre aparece. Como não leio, prefiro
-> perguntar antes de desenhar.
+> De formação em tecnologia e psicologia a corridas, estudos sobre design e origamis.
 >
 > [Mais sobre mim]
 
 ### Contato
 
-> ## Tem algo em construção?
+> ## Tem um projeto?
 >
 > Me conte o que é e em que ponto está.
 >
-> [Copiar e-mail] · LinkedIn
+> [Envie para o meu e-mail], com um ícone que copia o endereço
+>
+> OU
+>
+> [Conversar no WhatsApp] [LinkedIn]
+
+O WhatsApp abre com a mensagem pronta: "Olá, Wanderson! Vi o seu portfólio e quero
+conversar."
 
 ---
 
@@ -118,12 +129,15 @@ aparelho.
 > Comecei em 2015, cuidando de sites, hospedagens e do que mais aparecesse. De lá
 > para cá passei por lojas virtuais, uma plataforma de vídeo e uma fintech.
 >
-> Mais de uma vez fui o único front-end do time, sem designer por perto. Nessa
-> hora alguém precisa decidir o que a tela mostra quando não há nada para
+> Mais de uma vez fui o único front-end do time, sem designer por perto. Nessas
+> horas alguém precisa decidir o que a tela mostra quando não há nada para
 > mostrar. Fui essa pessoa tantas vezes que peguei gosto.
 >
 > No meio do caminho me formei em Psicologia e fiz um MBA em UX Research. As duas
-> me deixaram mais desconfiado de respostas rápidas, principalmente das minhas.
+> formações me deixaram mais desconfiado de respostas rápidas, principalmente das minhas.
+>
+> Sigo estudando o que há de novo em design e tecnologia no Nielsen Norman Group,
+> no daily.dev e em outros canais.
 >
 > ## Como trabalho
 >
@@ -145,6 +159,20 @@ aparelho.
 > | 2019 – 2021 | Grupo Thutor | Front-end |
 > | 2015 – 2019 | Perfect Image | Webmaster |
 >
+> ## Fora da tela
+>
+> Corro, me arrisco nos patins, vou a shows e museus e trabalho em eventos da
+> região. Também faço origamis, principalmente de flores.
+>
+> ## De volta à tela
+>
+> Também ajudei a fundar um clube de leitura e fiz o catálogo dele. Nos livros, a
+> tela dizia: *indicado por* / "mas eu não indiquei esse livro"
+>
+> A resposta veio de um membro. No app inteiro, a palavra virou "mencionado por".
+>
+> [Ver o caso do Ecos]
+>
 > [Baixar currículo em PDF]
 
 A formação não tem seção própria: está no texto, e os detalhes ficam no
@@ -154,9 +182,9 @@ currículo.
 
 ## Título e descrição para busca
 
-Aqui a profissão e a stack aparecem por extenso, porque é o que alguém digita.
+Aqui a profissão aparece por extenso, porque é o que alguém digita.
 
 | Página | Título | Descrição |
 | --- | --- | --- |
-| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. Projetos em Vue e React. |
+| Home | Wanderson P Jesus, desenvolvedor front-end · wi studio | Portfólio de Wanderson P Jesus, desenvolvedor front-end formado em Psicologia. |
 | Sobre | Sobre · wi studio | Quem é Wanderson P Jesus, como trabalha e por onde passou desde 2015. |

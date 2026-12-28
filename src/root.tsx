@@ -4,13 +4,14 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
 import { AppFooter } from '@/components/layout/AppFooter'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { ContactSection } from '@/components/sections/ContactSection'
+import { EmailPopover } from '@/components/ui/EmailPopover'
 import { useFocusOnNavigation } from '@/hooks/useFocusOnNavigation'
+import { ErrorPage } from '@/pages/ErrorPage'
 import NotFoundPage, { meta as notFoundMeta } from '@/pages/NotFoundPage'
 
 import '@fontsource-variable/onest/index.css'
 import '@/styles/main.scss'
 
-/** The document itself: what index.html is in a Vue project. */
 export const Layout = ({ children }: { children: ReactNode }) => (
   <html lang="pt-BR">
     <head>
@@ -39,7 +40,6 @@ export const Layout = ({ children }: { children: ReactNode }) => (
   </html>
 )
 
-/** Every page replaces this one, so it only remains where there is no page. */
 export const meta = notFoundMeta
 
 const Shell = ({ children }: { children: ReactNode }) => {
@@ -63,14 +63,20 @@ const Shell = ({ children }: { children: ReactNode }) => {
         <ContactSection />
       </main>
       <AppFooter />
+      <EmailPopover />
     </>
   )
 }
 
-/** Every valid address has its own HTML, so the generic one (404.html) is only served where there is no page. */
 export const HydrateFallback = () => (
   <Shell>
     <NotFoundPage />
+  </Shell>
+)
+
+export const ErrorBoundary = () => (
+  <Shell>
+    <ErrorPage />
   </Shell>
 )
 
