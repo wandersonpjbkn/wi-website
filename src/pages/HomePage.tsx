@@ -36,6 +36,7 @@ const HomePage = () => (
     <section
       id="projetos"
       className="container"
+      tabIndex={-1}
       aria-labelledby="projetos-titulo"
     >
       <h2

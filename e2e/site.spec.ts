@@ -74,6 +74,21 @@ test('"Projetos" no menu leva à lista a partir de outra página', async ({ page
   await expect(page.getByRole('heading', { name: 'Ecos Literários' })).toBeInViewport()
 })
 
+for (const [origin, from, link] of [
+  ['na Home', '/', 'Ver projetos'],
+  ['a partir do Sobre', '/sobre', 'Projetos'],
+] as const) {
+  test(`${origin}, o teclado continua da lista de projetos`, async ({ page }) => {
+    await page.goto(from, { waitUntil: 'networkidle' })
+    await page.getByRole('link', { name: link, exact: true }).press('Enter')
+    await expect(page).toHaveURL('/#projetos')
+    await expect(page.locator('#projetos')).toBeFocused()
+    await page.keyboard.press('Tab')
+
+    await expect(page.getByRole('link', { name: 'Ecos Literários' })).toBeFocused()
+  })
+}
+
 test('copia o e-mail e confirma', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/', { waitUntil: 'networkidle' })
